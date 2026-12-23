@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>よんたく 生物</title>
+<meta name="claude:search" content="スマホで使う4択の一問一答クイズアプリ。選択肢をタップすると正誤と解説が出て、もう一度・難しい・正解・簡単の4段階で自己評価して次へ進む。終わると正答率や自己評価の分析、苦手な問題の一覧が見られる。問題集はJSONやCSVで追加でき、高校の生物の問題集を先生が配って使う。">
+<meta name="theme-color" content="#0f4a2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7f0;--card:#fff;--ink:#14251b;--sub:#56695c;--line:#dce6d8;--leaf:#1d7a4a;--deep:#0f4a2c;--soft:#e1f2e6;--sun:#ffd23f;--again:#d4432d;--hard:#c97c0c;--good:#1f8f55;--easy:#2f6ad0;--mute:#c9d4cb}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1611;--card:#17211a;--ink:#e5eee7;--sub:#9cb0a2;--line:#2a3a2f;--leaf:#46c486;--deep:#0a2617;--soft:#1a3123;--again:#ff7b63;--hard:#ffb341;--good:#4fd08f;--easy:#76a6ff;--mute:#36463b}}
+:root[data-theme=dark]{--bg:#0e1611;--card:#17211a;--ink:#e5eee7;--sub:#9cb0a2;--line:#2a3a2f;--leaf:#46c486;--deep:#0a2617;--soft:#1a3123;--again:#ff7b63;--hard:#ffb341;--good:#4fd08f;--easy:#76a6ff;--mute:#36463b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP","Hiragino Sans","Yu Gothic UI",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.r{font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;line-height:1.3;margin:0}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{max-width:600px;margin:0 auto;min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.band{background:var(--deep);color:#f2fbf4;padding:calc(18px + env(safe-area-inset-top)) 20px 26px;position:relative;overflow:hidden}
+.band h1{font-size:30px;font-weight:800;letter-spacing:.02em}
+.band p{margin:4px 0 0;color:rgba(255,255,255,.8);font-size:14px}
+.hero{position:relative;width:100%;aspect-ratio:390/318;max-height:420px;background:var(--scene);overflow:hidden;color:var(--sink)}
+.hero svg.sc{position:absolute;inset:0;width:100%;height:100%}
+.hero .top{position:absolute;left:18px;right:18px;top:calc(14px + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hero .top b{font:800 22px "M PLUS Rounded 1c",sans-serif}
+.hero .chap{font-size:12px;font-weight:700;background:var(--deep);color:#fff;padding:4px 10px;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero .now{position:absolute;left:18px;top:calc(58px + env(safe-area-inset-top));width:45%;display:flex;flex-direction:column;gap:2px}
+.hero .now span{font-size:13px;font-weight:700;opacity:.85}
+.hero .now strong{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;line-height:1.15}
+.hero .now small{font-size:13px;line-height:1.5}
+.track{position:absolute;left:14px;right:14px;bottom:12px;background:rgba(255,255,255,.95);border-radius:14px;padding:6px;display:grid;gap:3px;text-align:center;font-size:11px;font-weight:700;color:#4f5a55}
+.track span{padding:2px 0;border-radius:99px;white-space:nowrap}
+.hs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.hs3 div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.hs3 b{display:block;font:800 22px/1.2 "M PLUS Rounded 1c",sans-serif}.hs3 b small{font-size:13px;color:var(--sub)}
+.hs3 span{font-size:11px;color:var(--sub)}
+.ub{display:flex;align-items:center;gap:10px;font-size:13px;margin:8px 0}
+.ub .nm{width:42%;flex:none}.ub .br{flex:1;height:8px;background:var(--mute);border-radius:99px;overflow:hidden}.ub .br i{display:block;height:100%;background:var(--leaf);border-radius:99px}
+.ub .ct{width:40px;text-align:right;font-weight:700}
+.oth{display:flex;gap:12px;align-items:center}.oth .dot{width:12px;height:44px;border-radius:6px;flex:none}
+.prog2{flex:1;height:40px}.prog2 svg{width:100%;height:40px;display:block}
+.pnote{margin:0 16px 4px;font-size:11px;color:var(--sub);text-align:center}
+.okic{margin-left:auto;display:flex;color:var(--deep)}
+.lockbar{height:10px;background:var(--mute);border-radius:99px;overflow:hidden;margin:12px 0 4px}.lockbar i{display:block;height:100%;background:var(--leaf);border-radius:99px}
+.dz-hint{margin:8px 0 0;font-size:13px;color:var(--sub);text-align:center}
+.dropzone{transition:background .15s,outline-color .15s;outline:3px dashed transparent;outline-offset:-3px}
+.dropzone.on{outline-color:var(--leaf);background:var(--soft)}
+.grow{display:flex;gap:12px;align-items:center;margin:4px 16px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 12px 8px 8px}
+.gmini{position:relative;width:84px;height:68px;border-radius:12px;overflow:hidden;background:var(--scene);flex:none}
+.gmini svg{position:absolute;inset:0;width:100%;height:100%}
+.ginfo{flex:1}.gl{display:flex;gap:6px;align-items:baseline;font-size:14px}.gl b{font-family:"M PLUS Rounded 1c",sans-serif;font-size:16px;color:var(--leaf)}
+.gl span{margin-left:auto;font-size:12px;font-weight:800;color:var(--good)}
+.gbar{height:8px;background:var(--mute);border-radius:99px;overflow:hidden;margin:6px 0 4px}.gbar i{display:block;height:100%;background:var(--leaf);border-radius:99px;transition:width .4s}
+.gs{font-size:12px;color:var(--sub)}
+.lvsc{position:relative;aspect-ratio:390/318;border-radius:18px;overflow:hidden;background:var(--scene)}.lvsc svg{position:absolute;inset:0;width:100%;height:100%}
+.lvup h3{animation:pop .45s ease}@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+.up2{display:inline-block;margin-top:8px!important;background:#ffd23f;color:#1d1d1d!important;font-weight:800;padding:4px 12px;border-radius:99px;position:relative}
+.band svg.cell{position:absolute;right:-40px;top:-30px;width:170px;opacity:.45;pointer-events:none}
+.band h1,.band p{position:relative}
+.sec{padding:18px 16px 4px}
+.sec>h2{font-size:19px;font-weight:800;margin:6px 4px 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
+.muted{color:var(--sub);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px 20px;border-radius:999px;background:var(--leaf);color:#fff;font-weight:700;font-size:16px}
+.btn.ghost{background:transparent;color:var(--leaf);border:2px solid var(--leaf)}
+.btn.sub{background:var(--soft);color:var(--ink)}
+.btn.warn{background:transparent;color:var(--again);border:2px solid var(--again)}
+.btn.full{width:100%}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg3{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--mute);margin:10px 0 6px}
+.seg3 i{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tabs div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:600px}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 8px;font-size:11px;color:var(--sub);font-weight:500}
+.tabs button[aria-current=page]{color:var(--leaf);font-weight:700}
+.tabs svg{width:24px;height:24px}
+.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px;position:relative}
+.stat3 div{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 12px}
+.stat3 b{display:block;font:800 24px/1.1 "M PLUS Rounded 1c",sans-serif;color:#fff}
+.stat3 span{font-size:12px;color:rgba(255,255,255,.8)}
+.pk h3{font-size:19px;font-weight:800}
+.pk .meta{font-size:13px;color:var(--sub);margin:2px 0 0}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--leaf)}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<div class="app" id="app">
+  <div id="view">
+    <div class="band"><h1>よんたく</h1><p>読み込み中…</p></div>
+  </div>
+</div>
+<nav class="tabs" id="tabs" aria-label="メニュー"><div>
+  <button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>ホーム</button>
+  <button data-tab="packs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M12 7v6M9 10h6"/></svg>問題集</button>
+  <button data-tab="record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>記録</button>
+  <button data-tab="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>提出</button>
+  <button data-tab="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>使い方</button>
+</div></nav>
+
+<style>
+/* quiz */
+.qbar{position:sticky;top:0;z-index:4;background:var(--bg);display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+.qbar .x{width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:18px;color:var(--sub)}
+.prog{flex:1;height:10px;background:var(--mute);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--leaf);border-radius:99px;transition:width .3s}
+.qbar .r{font-weight:800;font-size:15px;color:var(--sub);min-width:52px;text-align:right}
+.qwrap{padding:8px 16px 24px}
+.qtext{font-size:21px;font-weight:800;margin:10px 2px 18px;line-height:1.5}
+.choices{display:grid;gap:10px}
+.ch{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:60px;padding:12px 14px;background:var(--card);border:2px solid var(--line);border-radius:16px;font-size:17px;font-weight:500;transition:transform .1s,border-color .15s}
+.ch:active{transform:scale(.98)}
+.ch .k{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--leaf);font:800 16px "M PLUS Rounded 1c",sans-serif}
+.ch.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--card))}
+.ch.ok .k{background:var(--good);color:#fff}
+.ch.ng{border-color:var(--again);background:color-mix(in srgb,var(--again) 10%,var(--card))}
+.ch.ng .k{background:var(--again);color:#fff}
+.ch.dim{opacity:.55}
+.ch:disabled{cursor:default}
+.fb{margin-top:16px;border-radius:20px;padding:16px 18px;background:var(--card);border:1px solid var(--line);animation:up .25s ease}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fb .v{display:flex;align-items:center;gap:10px;font:800 20px "M PLUS Rounded 1c",sans-serif}
+.fb .v.ok{color:var(--good)}.fb .v.ng{color:var(--again)}
+.fb .v span{font-size:30px}
+.fb .ans{margin:6px 0 0;font-weight:700}
+.fb .ex{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:15px}
+.ask{margin:18px 2px 8px;font-weight:700;font-size:15px;color:var(--sub);text-align:center}
+.rates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rt{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:68px;border-radius:16px;color:#fff;font-weight:800;font-size:15px;padding:6px 2px;line-height:1.25}
+.rt small{font-weight:500;font-size:11px;opacity:.9;margin-top:3px}
+.rt.again{background:var(--again)}.rt.hard{background:var(--hard)}.rt.good{background:var(--good)}.rt.easy{background:var(--easy)}
+.again-c{color:var(--again)}.hard-c{color:var(--hard)}.good-c{color:var(--good)}.easy-c{color:var(--easy)}
+/* result */
+.score{display:flex;align-items:baseline;gap:8px;margin-top:10px;position:relative}
+.score b{font:800 56px/1 "M PLUS Rounded 1c",sans-serif;color:#fff}
+.score span{font-size:18px;color:rgba(255,255,255,.85);font-weight:700}
+.rbar{display:flex;height:22px;border-radius:8px;overflow:hidden;background:var(--mute);margin:12px 0 8px}
+.rbar i{display:block;height:100%}
+.ins{display:grid;gap:10px}
+.ins div{border-radius:16px;padding:12px 14px;background:var(--soft)}
+.ins b{display:block;font-family:"M PLUS Rounded 1c",sans-serif;font-size:16px}
+.ins p{margin:2px 0 0;font-size:14px;color:var(--sub)}
+.ctab{width:100%;border-collapse:collapse;font-size:14px}
+.ctab td,.ctab th{padding:9px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.ctab th{font-size:12px;color:var(--sub);font-weight:500}
+.ctab td.n{text-align:right;white-space:nowrap;font-weight:700}
+.mini{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--mute);width:100%;min-width:60px}
+.mini i{display:block;height:100%}
+.ck{border-bottom:1px solid var(--line);padding:12px 0}
+.ck:last-child{border:0}
+.ck .h{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700}
+.ck .qq{margin:4px 0 2px;font-weight:700}
+.ck .aa{font-size:14px;color:var(--sub)}
+.ck details{font-size:14px;margin-top:4px}
+.ck summary{color:var(--leaf);cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;color:#fff;font-size:12px}
+</style>
+
+<style>
+/* sheet, forms, help */
+.sheet-bg{position:fixed;inset:0;background:rgba(5,20,10,.5);z-index:10;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{background:var(--card);width:100%;max-width:600px;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;animation:up .25s}
+.sheet h3{font-size:20px;font-weight:800;margin-bottom:4px}
+.lbl{font-size:13px;font-weight:700;color:var(--sub);margin:16px 0 8px}
+.tg{display:flex;flex-wrap:wrap;gap:8px}
+.tg button{min-height:40px;padding:6px 14px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-size:14px;font-weight:500}
+.tg button[aria-pressed=true]{border-color:var(--leaf);background:var(--soft);color:var(--leaf);font-weight:700}
+textarea{width:100%;min-height:150px;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);font-size:16px;font-family:ui-monospace,Menlo,monospace}
+.file{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border:2px dashed var(--leaf);border-radius:16px;color:var(--leaf);font-weight:700;cursor:pointer;background:var(--soft)}
+.file input{position:absolute;width:1px;height:1px;opacity:0}
+.err{background:color-mix(in srgb,var(--again) 10%,var(--card));border:1px solid var(--again);color:var(--ink);border-radius:14px;padding:10px 14px;font-size:14px;margin-top:12px}
+.err ul{margin:4px 0 0;padding-left:20px}
+.okmsg{background:var(--soft);border-radius:14px;padding:10px 14px;font-size:14px;margin-top:12px;font-weight:700;color:var(--leaf)}
+.help h3{font-size:17px;font-weight:800;margin:4px 0 8px}
+.help p,.help li{font-size:15px}
+.help ol,.help ul{padding-left:22px;margin:6px 0}
+.help li{margin:4px 0}
+.ftab{width:100%;border-collapse:collapse;font-size:14px}
+.ftab td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.ftab td:first-child{white-space:nowrap;font-family:ui-monospace,Menlo,monospace;font-weight:700;color:var(--leaf);padding-right:10px}
+.code{position:relative;margin:8px 0 4px}
+.code pre{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:12.5px;line-height:1.5;margin:0;max-height:320px}
+.code button{position:absolute;top:8px;right:8px;background:var(--leaf);color:#fff;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;min-height:34px}
+.say{border-left:4px solid var(--sun);background:var(--soft);padding:10px 14px;border-radius:0 12px 12px 0;font-size:15px;margin:8px 0}
+.rlist{display:grid;gap:8px;margin-top:8px}
+.rlist div{display:flex;gap:10px;align-items:center;font-size:14px}
+.rlist .pill{min-width:72px;text-align:center;font-weight:700;padding:4px 0}
+.sess{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sess:last-child{border:0}
+.sess .d{color:var(--sub);font-size:12px;white-space:nowrap}
+.sess .t{flex:1}
+.sess .s{font-weight:800;font-family:"M PLUS Rounded 1c",sans-serif;white-space:nowrap}
+.empty{text-align:center;color:var(--sub);padding:24px 8px;font-size:15px}
+
+/* test & submit */
+.tbox{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.tbox b{display:block;font-family:"M PLUS Rounded 1c",sans-serif;font-size:16px}
+.tbox span{font-size:13px;color:var(--sub)}
+.tbest{font-size:14px;color:var(--sub);white-space:nowrap}.tbest b{display:inline;font-size:26px;color:var(--easy)}
+.btn.test{background:var(--easy);margin-top:10px}
+.tchip{background:var(--easy);color:#fff}
+.tres{border:2px solid var(--easy)}.tres .up{margin:0 0 2px;color:var(--easy);font:800 20px "M PLUS Rounded 1c",sans-serif}.tres .big{font:800 30px "M PLUS Rounded 1c",sans-serif;color:var(--easy)}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fl{display:block;margin-top:8px}.fl span{display:block;font-size:13px;font-weight:700;color:var(--sub);margin-bottom:4px}
+.fl input,.sel{width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);font-size:16px}
+.subcard{background:linear-gradient(160deg,#0f4a2c,#1d7a4a);color:#fff;border-radius:22px;padding:20px;box-shadow:0 6px 20px rgba(15,74,44,.25)}
+.subcard.none{background:var(--card);color:var(--sub);border:2px dashed var(--line);box-shadow:none;text-align:center}
+.sc-top{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#bfe3cb}.sc-top .r{font-weight:800;color:#ffd23f}
+.sc-pack{margin:12px 0 0;font:800 20px/1.35 "M PLUS Rounded 1c",sans-serif}
+.sc-who{margin:4px 0 0;font-size:17px;font-weight:700}.sc-miss{color:#ffd23f;font-size:14px}
+.sc-score{display:flex;align-items:center;gap:10px;margin:10px 0}.sc-score b{font:800 64px/1 "M PLUS Rounded 1c",sans-serif;color:#ffd23f}.sc-score span{font-size:15px;font-weight:700;line-height:1.35}
+.sc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:rgba(255,255,255,.1);border-radius:14px;padding:10px}
+.sc-grid span{display:block;font-size:11px;color:#bfe3cb;line-height:1.3}.sc-grid b{font-size:14px}
+.sc-code{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.25)}
+.sc-code span{font-size:13px;color:#bfe3cb}.sc-code b{font:700 24px ui-monospace,Menlo,monospace;letter-spacing:.08em}
+.teach summary{cursor:pointer;list-style:none;min-height:32px}.teach summary::before{content:"▸ ";color:var(--leaf)}.teach[open] summary::before{content:"▾ "}
+.vres{margin-top:12px;border-radius:14px;padding:12px 14px;font-weight:700}
+.vres.ok{background:color-mix(in srgb,var(--good) 14%,var(--card));color:var(--good)}.vres.ng{background:color-mix(in srgb,var(--again) 12%,var(--card));color:var(--again)}
+</style>
+<div id="sheetRoot"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const APP = {repo:'yontaku-senmon-seibutu', examplePack:'seibutsu-1-1', unit:'編', sub:'章', title:'よんたく 生物', subject:'生物', key:'yontaku.senmon.v1', sampleTheme:'mol', sampleTitle:'生物 酵素ドリル',
+  ask:'生物の「化学反応に関わるタンパク質」から、教科書レベルの問題を20問、よんたく形式（yontaku/1）のJSONで作って。theme は mol、解説は1〜2文で。'};
+const THEME_IDS = ['evo', 'mol', 'dev', 'resp', 'plant', 'eco'];
+const THEMES = {
+  evo:   {chap:'第1編 生物の進化', label:'いまの系統樹', stages:['化学進化','原核生物','真核生物','多細胞','人類'], done:'人類まで進化した！', verb:'へ',
+          light:{deep:'#6b3f10', leaf:'#b0701a', soft:'#f5ead6', scene:'#f5ead6', bg:'#fbf5ea', mute:'#ecdfc6', line:'#efe4cf', sub:'#7a6448'},
+          dark:{deep:'#3a2208', leaf:'#e8a84a', soft:'#33281a', scene:'#2e2416'}, ok:'進化した！ 正解'},
+  mol:   {chap:'第2編 生命現象と物質', label:'組み上がったタンパク質', stages:['アミノ酸','ペプチド','立体構造','酵素','膜タンパク質'], done:'膜タンパク質がはたらきだした！', verb:'へ',
+          light:{deep:'#173f7a', leaf:'#2f6ac4', soft:'#e2ebf8', scene:'#e2ebf8', bg:'#f1f5fc', mute:'#d8e3f3', line:'#dfe7f4', sub:'#55657e'},
+          dark:{deep:'#0c2448', leaf:'#8ab4ff', soft:'#1c2a40', scene:'#18243a'}, ok:'酵素反応！ 正解'},
+  dev:   {chap:'第3編 遺伝情報の発現と発生', label:'いまの発生段階', stages:['受精卵','卵割','胞胚','原腸胚','幼生'], done:'オタマジャクシが泳ぎだした！', verb:'へ',
+          light:{deep:'#7a2440', leaf:'#c0405e', soft:'#f9e3e8', scene:'#f9e3e8', bg:'#fcf2f4', mute:'#f1d9df', line:'#f2e0e5', sub:'#7e5a64'},
+          dark:{deep:'#451224', leaf:'#ff8fa8', soft:'#3a1c24', scene:'#331820'}, ok:'翻訳完了！ 正解'},
+  resp:  {chap:'第4編 生物の環境応答（第5章）', label:'伝わってきた刺激', stages:['受容器','ニューロン','中枢','効果器','行動'], done:'行動につながった！', verb:'へ',
+          light:{deep:'#3f2a7a', leaf:'#7350c4', soft:'#ece6f8', scene:'#ece6f8', bg:'#f5f2fc', mute:'#e2daf3', line:'#e6e0f4', sub:'#5f587e'},
+          dark:{deep:'#221446', leaf:'#b9a3ff', soft:'#2a2240', scene:'#241d3a'}, ok:'興奮が伝わった！ 正解'},
+  plant: {chap:'第4編 生物の環境応答（第6章）', label:'育ってきた植物', stages:['種子','発芽','成長','花芽形成','受精・結実'], done:'花が咲いて実ができた！', verb:'へ',
+          light:{deep:'#5a1f6b', leaf:'#9a3fb0', soft:'#f5e8f6', scene:'#f5e8f6', bg:'#faf3fb', mute:'#ecdcef', line:'#efe2f1', sub:'#73597a'},
+          dark:{deep:'#33103e', leaf:'#e39af5', soft:'#36203c', scene:'#301c36'}, ok:'花が咲いた！ 正解'},
+  eco:   {chap:'第5編 生態と環境', label:'にぎやかになった草原', stages:['個体群','種内関係','種間関係','物質生産','物質循環'], done:'生態系ができあがった！', verb:'へ',
+          light:{deep:'#1f5a33', leaf:'#2f8a4e', soft:'#e4f2dc', scene:'#e4f2dc', bg:'#f1f8ed', mute:'#d6e9cd', line:'#dfeed8', sub:'#55705c'},
+          dark:{deep:'#0f3a1e', leaf:'#7fd69a', soft:'#1e3324', scene:'#1a2e20'}, ok:'個体群が成長！ 正解'}
+};
+function normTheme(v){
+  const s = z2h(v || '').toLowerCase();
+  if(THEME_IDS.includes(s)) return s;
+  if(/植物|発芽|花|ホルモン|6章/.test(s)) return 'plant';
+  if(/環境応答|ニューロン|行動|刺激|5章/.test(s)) return 'resp';
+  if(/生態|個体群|群集|7章|^5/.test(s)) return 'eco';
+  if(/発生|遺伝|dna|4章|^3/.test(s)) return 'dev';
+  if(/物質|タンパク|代謝|酵素|2章|3章|^2/.test(s)) return 'mol';
+  return 'evo';
+}
+const SCENE_PRE = {"evo": ["<rect x=\"0\" y=\"262\" width=\"390\" height=\"56\" fill=\"#e6d2ad\"></rect>\n<path d=\"M20 262H372\" stroke=\"#8a5a1c\" stroke-width=\"3\"></path><path d=\"M366 256l8 6-8 6\" fill=\"none\" stroke=\"#8a5a1c\" stroke-width=\"3\"></path>\n<text x=\"20\" y=\"284\" font-size=\"10\" font-weight=\"700\" fill=\"#6b3f10\">46億年前</text><text x=\"372\" y=\"284\" font-size=\"10\" font-weight=\"700\" fill=\"#6b3f10\" text-anchor=\"end\">現在</text>\n<path d=\"M44 262V238\" stroke=\"#8a5a1c\" stroke-width=\"3\"></path><path d=\"M120 262V238\" stroke=\"#8a5a1c\" stroke-width=\"3\" opacity=\"0.22\"></path><path d=\"M196 262V238\" stroke=\"#8a5a1c\" stroke-width=\"3\" opacity=\"0.22\"></path><path d=\"M272 262V238\" stroke=\"#8a5a1c\" stroke-width=\"3\" opacity=\"0.22\"></path><path d=\"M348 262V238\" stroke=\"#8a5a1c\" stroke-width=\"3\" opacity=\"0.22\"></path>\n<g><path d=\"M20 236q24-14 48 0v2H20z\" fill=\"#7fb7d1\"></path><circle cx=\"32\" cy=\"226\" r=\"3\" fill=\"#b8741c\"></circle><circle cx=\"44\" cy=\"220\" r=\"2.5\" fill=\"#b8741c\"></circle><circle cx=\"56\" cy=\"228\" r=\"3\" fill=\"#b8741c\"></circle><path d=\"M50 196l-6 12h6l-4 12\" fill=\"none\" stroke=\"#ffb547\" stroke-width=\"2.5\" stroke-linejoin=\"round\"></path></g>\n<g opacity=\"0.22\"><rect x=\"102\" y=\"212\" width=\"36\" height=\"20\" rx=\"10\" fill=\"#cfe7b8\" stroke=\"#4f7a2a\" stroke-width=\"2.5\"></rect><path d=\"M112 222q4-5 8 0t8 0\" stroke=\"#4f7a2a\" stroke-width=\"2\" fill=\"none\"></path><path d=\"M138 222q8-4 12 4\" stroke=\"#4f7a2a\" stroke-width=\"2\" fill=\"none\"></path></g>\n<g opacity=\"0.22\"><ellipse cx=\"196\" cy=\"220\" rx=\"24\" ry=\"18\" fill=\"#f6d9b8\" stroke=\"#a0581c\" stroke-width=\"2.5\"></ellipse><circle cx=\"190\" cy=\"218\" r=\"7\" fill=\"#a0581c\"></circle><ellipse cx=\"206\" cy=\"228\" rx=\"6\" ry=\"3\" fill=\"#d98b5a\"></ellipse></g>\n<g opacity=\"0.22\"><path d=\"M250 222q20-18 42 0q-20 18-42 0z\" fill=\"#6aa5c8\" stroke=\"#2f5f80\" stroke-width=\"2\"></path><path d=\"M290 222l10-9v18z\" fill=\"#6aa5c8\" stroke=\"#2f5f80\" stroke-width=\"2\"></path><circle cx=\"258\" cy=\"219\" r=\"2.5\" fill=\"#1a2a3a\"></circle></g>\n<g opacity=\"0.22\"><circle cx=\"348\" cy=\"196\" r=\"8\" fill=\"#6b3f10\"></circle><path d=\"M348 204v20M348 210l-10 8M348 210l10 8M348 224l-7 14M348 224l7 14\" stroke=\"#6b3f10\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"></path></g>\n<g transform=\"translate(31 167)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#e0533d\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>", "<rect x=\"0\" y=\"262\" width=\"390\" height=\"56\" fill=\"#e6d2ad\"></rect>\n<path d=\"M20 262H372\" stroke=\"#8a5a1c\" stroke-width=\"3\"></path><path d=\"M366 256l8 6-8 6\" fill=\"none\" stroke=\"#8a5a1c\" stroke-width=\"3\"></path>\n<text x=\"20\" y=\"284\" font-size=\"10\" font-weight=\"700\" fill=\"#6b3f10\">46億年前</text><text x=\"372\" y=\"284\" font-size=\"10\" font-weight=\"700\" fill=\"#6b3f10\" text-anchor=\"end\">現在</text>\n<path d=\"M44 262V238\" stroke=\"#8a5a1c\" stroke-width=\"3\"></path><path d=\"M120 262V238\" stroke=\"#8a5a1c\" stroke-width=\"3\"></path><path d=\"M196 262V238\" stroke=\"#8a5a1c\" stroke-width=\"3\" opacity=\"0.22\"></path><path d=\"M272 262V238\" stroke=\"#8a5a1c\" stroke-width=\"3\" opacity=\"0.22\"></path><path d=\"M348 262V238\" stroke=\"#8a5a1c\" stroke-width=\"3\" opacity=\"0.22\"></path>\n<g><path d=\"M20 236q24-14 48 0v2H20z\" fill=\"#7fb7d1\"></path><circle cx=\"32\" cy=\"226\" r=\"3\" fill=\"#b8741c\"></circle><circle cx=\"44\" cy=\"220\" r=\"2.5\" fill=\"#b8741c\"></circle><circle cx=\"56\" cy=\"228\" r=\"3\" fill=\"#b8741c\"></circle><path d=\"M50 196l-6 12h6l-4 12\" fill=\"none\" stroke=\"#ffb547\" stroke-width=\"2.5\" stroke-linejoin=\"round\"></path></g>\n<g><rect x=\"102\" y=\"212\" width=\"36\" height=\"20\" rx=\"10\" fill=\"#cfe7b8\" stroke=\"#4f7a2a\" stroke-width=\"2.5\"></rect><path d=\"M112 222q4-5 8 0t8 0\" stroke=\"#4f7a2a\" stroke-width=\"2\" fill=\"none\"></path><path d=\"M138 222q8-4 12 4\" stroke=\"#4f7a2a\" stroke-width=\"2\" fill=\"none\"></path></g>\n<g opacity=\"0.22\"><ellipse cx=\"196\" cy=\"220\" rx=\"24\" ry=\"18\" fill=\"#f6d9b8\" stroke=\"#a0581c\" stroke-width=\"2.5\"></ellipse><circle cx=\"190\" cy=\"218\" r=\"7\" fill=\"#a0581c\"></circle><ellipse cx=\"206\" cy=\"228\" rx=\"6\" ry=\"3\" fill=\"#d98b5a\"></ellipse></g>\n<g opacity=\"0.22\"><path d=\"M250 222q20-18 42 0q-20 18-42 0z\" fill=\"#6aa5c8\" stroke=\"#2f5f80\" stroke-width=\"2\"></path><path d=\"M290 222l10-9v18z\" fill=\"#6aa5c8\" stroke=\"#2f5f80\" stroke-width=\"2\"></path><circle cx=\"258\" cy=\"219\" r=\"2.5\" fill=\"#1a2a3a\"></circle></g>\n<g opacity=\"0.22\"><circle cx=\"348\" cy=\"196\" r=\"8\" fill=\"#6b3f10\"></circle><path d=\"M348 204v20M348 210l-10 8M348 210l10 8M348 224l-7 14M348 224l7 14\" stroke=\"#6b3f10\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"></path></g>\n<g transform=\"translate(107 171)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#e0533d\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>", "<rect x=\"0\" y=\"262\" width=\"390\" height=\"56\" fill=\"#e6d2ad\"></rect>\n<path d=\"M20 262H372\" stroke=\"#8a5a1c\" stroke-width=\"3\"></path><path d=\"M366 256l8 6-8 6\" fill=\"none\" stroke=\"#8a5a1c\" stroke-width=\"3\"></path>\n<text x=\"20\" y=\"284\" font-size=\"10\" font-weight=\"700\" fill=\"#6b3f10\">46億年前</text><text x=\"372\" y=\"284\" font-size=\"10\" font-weight=\"700\" fill=\"#6b3f10\" text-anchor=\"end\">現在</text>\n<path d=\"M44 262V238\" stroke=\"#8a5a1c\" stroke-width=\"3\"></path><path d=\"M120 262V238\" stroke=\"#8a5a1c\" stroke-width=\"3\"></path><path d=\"M196 262V238\" stroke=\"#8a5a1c\" stroke-width=\"3\"></path><path d=\"M272 262V238\" stroke=\"#8a5a1c\" stroke-width=\"3\" opacity=\"0.22\"></path><path d=\"M348 262V238\" stroke=\"#8a5a1c\" stroke-width=\"3\" opacity=\"0.22\"></path>\n<g><path d=\"M20 236q24-14 48 0v2H20z\" fill=\"#7fb7d1\"></path><circle cx=\"32\" cy=\"226\" r=\"3\" fill=\"#b8741c\"></circle><circle cx=\"44\" cy=\"220\" r=\"2.5\" fill=\"#b8741c\"></circle><circle cx=\"56\" cy=\"228\" r=\"3\" fill=\"#b8741c\"></circle><path d=\"M50 196l-6 12h6l-4 12\" fill=\"none\" stroke=\"#ffb547\" stroke-width=\"2.5\" stroke-linejoin=\"round\"></path></g>\n<g><rect x=\"102\" y=\"212\" width=\"36\" height=\"20\" rx=\"10\" fill=\"#cfe7b8\" stroke=\"#4f7a2a\" stroke-width=\"2.5\"></rect><path d=\"M112 222q4-5 8 0t8 0\" stroke=\"#4f7a2a\" stroke-width=\"2\" fill=\"none\"></path><path d=\"M138 222q8-4 12 4\" stroke=\"#4f7a2a\" stroke-width=\"2\" fill=\"none\"></path></g>\n<g><ellipse cx=\"196\" cy=\"220\" rx=\"24\" ry=\"18\" fill=\"#f6d9b8\" stroke=\"#a0581c\" stroke-width=\"2.5\"></ellipse><circle cx=\"190\" cy=\"218\" r=\"7\" fill=\"#a0581c\"></circle><ellipse cx=\"206\" cy=\"228\" rx=\"6\" ry=\"3\" fill=\"#d98b5a\"></ellipse></g>\n<g opacity=\"0.22\"><path d=\"M250 222q20-18 42 0q-20 18-42 0z\" fill=\"#6aa5c8\" stroke=\"#2f5f80\" stroke-width=\"2\"></path><path d=\"M290 222l10-9v18z\" fill=\"#6aa5c8\" stroke=\"#2f5f80\" stroke-width=\"2\"></path><circle cx=\"258\" cy=\"219\" r=\"2.5\" fill=\"#1a2a3a\"></circle></g>\n<g opacity=\"0.22\"><circle cx=\"348\" cy=\"196\" r=\"8\" fill=\"#6b3f10\"></circle><path d=\"M348 204v20M348 210l-10 8M348 210l10 8M348 224l-7 14M348 224l7 14\" stroke=\"#6b3f10\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"></path></g>\n<g transform=\"translate(183 163)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#e0533d\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>", "<rect x=\"0\" y=\"262\" width=\"390\" height=\"56\" fill=\"#e6d2ad\"></rect>\n<path d=\"M20 262H372\" stroke=\"#8a5a1c\" stroke-width=\"3\"></path><path d=\"M366 256l8 6-8 6\" fill=\"none\" stroke=\"#8a5a1c\" stroke-width=\"3\"></path>\n<text x=\"20\" y=\"284\" font-size=\"10\" font-weight=\"700\" fill=\"#6b3f10\">46億年前</text><text x=\"372\" y=\"284\" font-size=\"10\" font-weight=\"700\" fill=\"#6b3f10\" text-anchor=\"end\">現在</text>\n<path d=\"M44 262V238\" stroke=\"#8a5a1c\" stroke-width=\"3\"></path><path d=\"M120 262V238\" stroke=\"#8a5a1c\" stroke-width=\"3\"></path><path d=\"M196 262V238\" stroke=\"#8a5a1c\" stroke-width=\"3\"></path><path d=\"M272 262V238\" stroke=\"#8a5a1c\" stroke-width=\"3\"></path><path d=\"M348 262V238\" stroke=\"#8a5a1c\" stroke-width=\"3\" opacity=\"0.22\"></path>\n<g><path d=\"M20 236q24-14 48 0v2H20z\" fill=\"#7fb7d1\"></path><circle cx=\"32\" cy=\"226\" r=\"3\" fill=\"#b8741c\"></circle><circle cx=\"44\" cy=\"220\" r=\"2.5\" fill=\"#b8741c\"></circle><circle cx=\"56\" cy=\"228\" r=\"3\" fill=\"#b8741c\"></circle><path d=\"M50 196l-6 12h6l-4 12\" fill=\"none\" stroke=\"#ffb547\" stroke-width=\"2.5\" stroke-linejoin=\"round\"></path></g>\n<g><rect x=\"102\" y=\"212\" width=\"36\" height=\"20\" rx=\"10\" fill=\"#cfe7b8\" stroke=\"#4f7a2a\" stroke-width=\"2.5\"></rect><path d=\"M112 222q4-5 8 0t8 0\" stroke=\"#4f7a2a\" stroke-width=\"2\" fill=\"none\"></path><path d=\"M138 222q8-4 12 4\" stroke=\"#4f7a2a\" stroke-width=\"2\" fill=\"none\"></path></g>\n<g><ellipse cx=\"196\" cy=\"220\" rx=\"24\" ry=\"18\" fill=\"#f6d9b8\" stroke=\"#a0581c\" stroke-width=\"2.5\"></ellipse><circle cx=\"190\" cy=\"218\" r=\"7\" fill=\"#a0581c\"></circle><ellipse cx=\"206\" cy=\"228\" rx=\"6\" ry=\"3\" fill=\"#d98b5a\"></ellipse></g>\n<g><path d=\"M250 222q20-18 42 0q-20 18-42 0z\" fill=\"#6aa5c8\" stroke=\"#2f5f80\" stroke-width=\"2\"></path><path d=\"M290 222l10-9v18z\" fill=\"#6aa5c8\" stroke=\"#2f5f80\" stroke-width=\"2\"></path><circle cx=\"258\" cy=\"219\" r=\"2.5\" fill=\"#1a2a3a\"></circle></g>\n<g opacity=\"0.22\"><circle cx=\"348\" cy=\"196\" r=\"8\" fill=\"#6b3f10\"></circle><path d=\"M348 204v20M348 210l-10 8M348 210l10 8M348 224l-7 14M348 224l7 14\" stroke=\"#6b3f10\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"></path></g>\n<g transform=\"translate(259 171)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#e0533d\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>", "<rect x=\"0\" y=\"262\" width=\"390\" height=\"56\" fill=\"#e6d2ad\"></rect>\n<path d=\"M20 262H372\" stroke=\"#8a5a1c\" stroke-width=\"3\"></path><path d=\"M366 256l8 6-8 6\" fill=\"none\" stroke=\"#8a5a1c\" stroke-width=\"3\"></path>\n<text x=\"20\" y=\"284\" font-size=\"10\" font-weight=\"700\" fill=\"#6b3f10\">46億年前</text><text x=\"372\" y=\"284\" font-size=\"10\" font-weight=\"700\" fill=\"#6b3f10\" text-anchor=\"end\">現在</text>\n<path d=\"M44 262V238\" stroke=\"#8a5a1c\" stroke-width=\"3\"></path><path d=\"M120 262V238\" stroke=\"#8a5a1c\" stroke-width=\"3\"></path><path d=\"M196 262V238\" stroke=\"#8a5a1c\" stroke-width=\"3\"></path><path d=\"M272 262V238\" stroke=\"#8a5a1c\" stroke-width=\"3\"></path><path d=\"M348 262V238\" stroke=\"#8a5a1c\" stroke-width=\"3\"></path>\n<g><path d=\"M20 236q24-14 48 0v2H20z\" fill=\"#7fb7d1\"></path><circle cx=\"32\" cy=\"226\" r=\"3\" fill=\"#b8741c\"></circle><circle cx=\"44\" cy=\"220\" r=\"2.5\" fill=\"#b8741c\"></circle><circle cx=\"56\" cy=\"228\" r=\"3\" fill=\"#b8741c\"></circle><path d=\"M50 196l-6 12h6l-4 12\" fill=\"none\" stroke=\"#ffb547\" stroke-width=\"2.5\" stroke-linejoin=\"round\"></path></g>\n<g><rect x=\"102\" y=\"212\" width=\"36\" height=\"20\" rx=\"10\" fill=\"#cfe7b8\" stroke=\"#4f7a2a\" stroke-width=\"2.5\"></rect><path d=\"M112 222q4-5 8 0t8 0\" stroke=\"#4f7a2a\" stroke-width=\"2\" fill=\"none\"></path><path d=\"M138 222q8-4 12 4\" stroke=\"#4f7a2a\" stroke-width=\"2\" fill=\"none\"></path></g>\n<g><ellipse cx=\"196\" cy=\"220\" rx=\"24\" ry=\"18\" fill=\"#f6d9b8\" stroke=\"#a0581c\" stroke-width=\"2.5\"></ellipse><circle cx=\"190\" cy=\"218\" r=\"7\" fill=\"#a0581c\"></circle><ellipse cx=\"206\" cy=\"228\" rx=\"6\" ry=\"3\" fill=\"#d98b5a\"></ellipse></g>\n<g><path d=\"M250 222q20-18 42 0q-20 18-42 0z\" fill=\"#6aa5c8\" stroke=\"#2f5f80\" stroke-width=\"2\"></path><path d=\"M290 222l10-9v18z\" fill=\"#6aa5c8\" stroke=\"#2f5f80\" stroke-width=\"2\"></path><circle cx=\"258\" cy=\"219\" r=\"2.5\" fill=\"#1a2a3a\"></circle></g>\n<g><circle cx=\"348\" cy=\"196\" r=\"8\" fill=\"#6b3f10\"></circle><path d=\"M348 204v20M348 210l-10 8M348 210l10 8M348 224l-7 14M348 224l7 14\" stroke=\"#6b3f10\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"></path></g>\n<g transform=\"translate(335 153)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#e0533d\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>"], "mol": ["<rect x=\"0\" y=\"262\" width=\"390\" height=\"56\" fill=\"#cfdcf2\"></rect>\n<g><circle cx=\"30\" cy=\"220\" r=\"8\" fill=\"#e0533d\"></circle><circle cx=\"52\" cy=\"230\" r=\"8\" fill=\"#46a85a\"></circle><circle cx=\"44\" cy=\"208\" r=\"8\" fill=\"#ffb547\"></circle><text x=\"42\" y=\"252\" font-size=\"9\" font-weight=\"700\" fill=\"#173f7a\" text-anchor=\"middle\">アミノ酸</text></g>\n<g opacity=\"0.22\"><path d=\"M92 215l12 14 12-14 12 14 12-14 12 14\" stroke=\"#7a8fb0\" stroke-width=\"2\" fill=\"none\"></path><circle cx=\"92\" cy=\"215\" r=\"6\" fill=\"#e0533d\"></circle><circle cx=\"104\" cy=\"229\" r=\"6\" fill=\"#ffb547\"></circle><circle cx=\"116\" cy=\"215\" r=\"6\" fill=\"#46a85a\"></circle><circle cx=\"128\" cy=\"229\" r=\"6\" fill=\"#2f6ac4\"></circle><circle cx=\"140\" cy=\"215\" r=\"6\" fill=\"#9b6ad0\"></circle><circle cx=\"152\" cy=\"229\" r=\"6\" fill=\"#e0533d\"></circle></g>\n<g opacity=\"0.22\"><ellipse cx=\"176\" cy=\"222\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#2f6ac4\" stroke-width=\"3\"></ellipse><ellipse cx=\"185\" cy=\"222\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#2f6ac4\" stroke-width=\"3\"></ellipse><ellipse cx=\"194\" cy=\"222\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#2f6ac4\" stroke-width=\"3\"></ellipse><ellipse cx=\"203\" cy=\"222\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#2f6ac4\" stroke-width=\"3\"></ellipse><ellipse cx=\"212\" cy=\"222\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#2f6ac4\" stroke-width=\"3\"></ellipse></g>\n<g opacity=\"0.22\"><path d=\"M262 206a20 20 0 1 0 0 32l-10-16z\" fill=\"#2f6ac4\"></path><rect x=\"262\" y=\"214\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#ffb547\"></rect></g>\n<g opacity=\"0.22\"><circle cx=\"316\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"316\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M316 212v8M316 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"326\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"326\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M326 212v8M326 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"336\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"336\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M336 212v8M336 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"346\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"346\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M346 212v8M346 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"356\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"356\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M356 212v8M356 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"366\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"366\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M366 212v8M366 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"376\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"376\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M376 212v8M376 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><rect x=\"340\" y=\"200\" width=\"16\" height=\"44\" rx=\"6\" fill=\"#173f7a\"></rect><path d=\"M348 190v8M348 246v8\" stroke=\"#ffb547\" stroke-width=\"3\" stroke-linecap=\"round\"></path></g>\n<g transform=\"translate(29 171)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#e0533d\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>", "<rect x=\"0\" y=\"262\" width=\"390\" height=\"56\" fill=\"#cfdcf2\"></rect>\n<g><circle cx=\"30\" cy=\"220\" r=\"8\" fill=\"#e0533d\"></circle><circle cx=\"52\" cy=\"230\" r=\"8\" fill=\"#46a85a\"></circle><circle cx=\"44\" cy=\"208\" r=\"8\" fill=\"#ffb547\"></circle><text x=\"42\" y=\"252\" font-size=\"9\" font-weight=\"700\" fill=\"#173f7a\" text-anchor=\"middle\">アミノ酸</text></g>\n<g><path d=\"M92 215l12 14 12-14 12 14 12-14 12 14\" stroke=\"#7a8fb0\" stroke-width=\"2\" fill=\"none\"></path><circle cx=\"92\" cy=\"215\" r=\"6\" fill=\"#e0533d\"></circle><circle cx=\"104\" cy=\"229\" r=\"6\" fill=\"#ffb547\"></circle><circle cx=\"116\" cy=\"215\" r=\"6\" fill=\"#46a85a\"></circle><circle cx=\"128\" cy=\"229\" r=\"6\" fill=\"#2f6ac4\"></circle><circle cx=\"140\" cy=\"215\" r=\"6\" fill=\"#9b6ad0\"></circle><circle cx=\"152\" cy=\"229\" r=\"6\" fill=\"#e0533d\"></circle></g>\n<g opacity=\"0.22\"><ellipse cx=\"176\" cy=\"222\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#2f6ac4\" stroke-width=\"3\"></ellipse><ellipse cx=\"185\" cy=\"222\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#2f6ac4\" stroke-width=\"3\"></ellipse><ellipse cx=\"194\" cy=\"222\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#2f6ac4\" stroke-width=\"3\"></ellipse><ellipse cx=\"203\" cy=\"222\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#2f6ac4\" stroke-width=\"3\"></ellipse><ellipse cx=\"212\" cy=\"222\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#2f6ac4\" stroke-width=\"3\"></ellipse></g>\n<g opacity=\"0.22\"><path d=\"M262 206a20 20 0 1 0 0 32l-10-16z\" fill=\"#2f6ac4\"></path><rect x=\"262\" y=\"214\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#ffb547\"></rect></g>\n<g opacity=\"0.22\"><circle cx=\"316\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"316\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M316 212v8M316 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"326\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"326\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M326 212v8M326 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"336\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"336\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M336 212v8M336 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"346\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"346\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M346 212v8M346 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"356\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"356\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M356 212v8M356 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"366\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"366\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M366 212v8M366 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"376\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"376\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M376 212v8M376 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><rect x=\"340\" y=\"200\" width=\"16\" height=\"44\" rx=\"6\" fill=\"#173f7a\"></rect><path d=\"M348 190v8M348 246v8\" stroke=\"#ffb547\" stroke-width=\"3\" stroke-linecap=\"round\"></path></g>\n<g transform=\"translate(109 177)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#e0533d\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>", "<rect x=\"0\" y=\"262\" width=\"390\" height=\"56\" fill=\"#cfdcf2\"></rect>\n<g><circle cx=\"30\" cy=\"220\" r=\"8\" fill=\"#e0533d\"></circle><circle cx=\"52\" cy=\"230\" r=\"8\" fill=\"#46a85a\"></circle><circle cx=\"44\" cy=\"208\" r=\"8\" fill=\"#ffb547\"></circle><text x=\"42\" y=\"252\" font-size=\"9\" font-weight=\"700\" fill=\"#173f7a\" text-anchor=\"middle\">アミノ酸</text></g>\n<g><path d=\"M92 215l12 14 12-14 12 14 12-14 12 14\" stroke=\"#7a8fb0\" stroke-width=\"2\" fill=\"none\"></path><circle cx=\"92\" cy=\"215\" r=\"6\" fill=\"#e0533d\"></circle><circle cx=\"104\" cy=\"229\" r=\"6\" fill=\"#ffb547\"></circle><circle cx=\"116\" cy=\"215\" r=\"6\" fill=\"#46a85a\"></circle><circle cx=\"128\" cy=\"229\" r=\"6\" fill=\"#2f6ac4\"></circle><circle cx=\"140\" cy=\"215\" r=\"6\" fill=\"#9b6ad0\"></circle><circle cx=\"152\" cy=\"229\" r=\"6\" fill=\"#e0533d\"></circle></g>\n<g><ellipse cx=\"176\" cy=\"222\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#2f6ac4\" stroke-width=\"3\"></ellipse><ellipse cx=\"185\" cy=\"222\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#2f6ac4\" stroke-width=\"3\"></ellipse><ellipse cx=\"194\" cy=\"222\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#2f6ac4\" stroke-width=\"3\"></ellipse><ellipse cx=\"203\" cy=\"222\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#2f6ac4\" stroke-width=\"3\"></ellipse><ellipse cx=\"212\" cy=\"222\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#2f6ac4\" stroke-width=\"3\"></ellipse></g>\n<g opacity=\"0.22\"><path d=\"M262 206a20 20 0 1 0 0 32l-10-16z\" fill=\"#2f6ac4\"></path><rect x=\"262\" y=\"214\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#ffb547\"></rect></g>\n<g opacity=\"0.22\"><circle cx=\"316\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"316\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M316 212v8M316 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"326\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"326\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M326 212v8M326 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"336\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"336\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M336 212v8M336 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"346\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"346\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M346 212v8M346 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"356\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"356\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M356 212v8M356 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"366\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"366\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M366 212v8M366 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"376\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"376\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M376 212v8M376 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><rect x=\"340\" y=\"200\" width=\"16\" height=\"44\" rx=\"6\" fill=\"#173f7a\"></rect><path d=\"M348 190v8M348 246v8\" stroke=\"#ffb547\" stroke-width=\"3\" stroke-linecap=\"round\"></path></g>\n<g transform=\"translate(183 177)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#e0533d\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>", "<rect x=\"0\" y=\"262\" width=\"390\" height=\"56\" fill=\"#cfdcf2\"></rect>\n<g><circle cx=\"30\" cy=\"220\" r=\"8\" fill=\"#e0533d\"></circle><circle cx=\"52\" cy=\"230\" r=\"8\" fill=\"#46a85a\"></circle><circle cx=\"44\" cy=\"208\" r=\"8\" fill=\"#ffb547\"></circle><text x=\"42\" y=\"252\" font-size=\"9\" font-weight=\"700\" fill=\"#173f7a\" text-anchor=\"middle\">アミノ酸</text></g>\n<g><path d=\"M92 215l12 14 12-14 12 14 12-14 12 14\" stroke=\"#7a8fb0\" stroke-width=\"2\" fill=\"none\"></path><circle cx=\"92\" cy=\"215\" r=\"6\" fill=\"#e0533d\"></circle><circle cx=\"104\" cy=\"229\" r=\"6\" fill=\"#ffb547\"></circle><circle cx=\"116\" cy=\"215\" r=\"6\" fill=\"#46a85a\"></circle><circle cx=\"128\" cy=\"229\" r=\"6\" fill=\"#2f6ac4\"></circle><circle cx=\"140\" cy=\"215\" r=\"6\" fill=\"#9b6ad0\"></circle><circle cx=\"152\" cy=\"229\" r=\"6\" fill=\"#e0533d\"></circle></g>\n<g><ellipse cx=\"176\" cy=\"222\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#2f6ac4\" stroke-width=\"3\"></ellipse><ellipse cx=\"185\" cy=\"222\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#2f6ac4\" stroke-width=\"3\"></ellipse><ellipse cx=\"194\" cy=\"222\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#2f6ac4\" stroke-width=\"3\"></ellipse><ellipse cx=\"203\" cy=\"222\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#2f6ac4\" stroke-width=\"3\"></ellipse><ellipse cx=\"212\" cy=\"222\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#2f6ac4\" stroke-width=\"3\"></ellipse></g>\n<g><path d=\"M262 206a20 20 0 1 0 0 32l-10-16z\" fill=\"#2f6ac4\"></path><rect x=\"262\" y=\"214\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#ffb547\"></rect></g>\n<g opacity=\"0.22\"><circle cx=\"316\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"316\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M316 212v8M316 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"326\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"326\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M326 212v8M326 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"336\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"336\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M336 212v8M336 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"346\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"346\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M346 212v8M346 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"356\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"356\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M356 212v8M356 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"366\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"366\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M366 212v8M366 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"376\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"376\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M376 212v8M376 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><rect x=\"340\" y=\"200\" width=\"16\" height=\"44\" rx=\"6\" fill=\"#173f7a\"></rect><path d=\"M348 190v8M348 246v8\" stroke=\"#ffb547\" stroke-width=\"3\" stroke-linecap=\"round\"></path></g>\n<g transform=\"translate(253 177)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#e0533d\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>", "<rect x=\"0\" y=\"262\" width=\"390\" height=\"56\" fill=\"#cfdcf2\"></rect>\n<g><circle cx=\"30\" cy=\"220\" r=\"8\" fill=\"#e0533d\"></circle><circle cx=\"52\" cy=\"230\" r=\"8\" fill=\"#46a85a\"></circle><circle cx=\"44\" cy=\"208\" r=\"8\" fill=\"#ffb547\"></circle><text x=\"42\" y=\"252\" font-size=\"9\" font-weight=\"700\" fill=\"#173f7a\" text-anchor=\"middle\">アミノ酸</text></g>\n<g><path d=\"M92 215l12 14 12-14 12 14 12-14 12 14\" stroke=\"#7a8fb0\" stroke-width=\"2\" fill=\"none\"></path><circle cx=\"92\" cy=\"215\" r=\"6\" fill=\"#e0533d\"></circle><circle cx=\"104\" cy=\"229\" r=\"6\" fill=\"#ffb547\"></circle><circle cx=\"116\" cy=\"215\" r=\"6\" fill=\"#46a85a\"></circle><circle cx=\"128\" cy=\"229\" r=\"6\" fill=\"#2f6ac4\"></circle><circle cx=\"140\" cy=\"215\" r=\"6\" fill=\"#9b6ad0\"></circle><circle cx=\"152\" cy=\"229\" r=\"6\" fill=\"#e0533d\"></circle></g>\n<g><ellipse cx=\"176\" cy=\"222\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#2f6ac4\" stroke-width=\"3\"></ellipse><ellipse cx=\"185\" cy=\"222\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#2f6ac4\" stroke-width=\"3\"></ellipse><ellipse cx=\"194\" cy=\"222\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#2f6ac4\" stroke-width=\"3\"></ellipse><ellipse cx=\"203\" cy=\"222\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#2f6ac4\" stroke-width=\"3\"></ellipse><ellipse cx=\"212\" cy=\"222\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#2f6ac4\" stroke-width=\"3\"></ellipse></g>\n<g><path d=\"M262 206a20 20 0 1 0 0 32l-10-16z\" fill=\"#2f6ac4\"></path><rect x=\"262\" y=\"214\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#ffb547\"></rect></g>\n<g><circle cx=\"316\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"316\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M316 212v8M316 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"326\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"326\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M326 212v8M326 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"336\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"336\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M336 212v8M336 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"346\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"346\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M346 212v8M346 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"356\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"356\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M356 212v8M356 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"366\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"366\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M366 212v8M366 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><circle cx=\"376\" cy=\"208\" r=\"4\" fill=\"#9fc3ea\"></circle><circle cx=\"376\" cy=\"238\" r=\"4\" fill=\"#9fc3ea\"></circle><path d=\"M376 212v8M376 226v8\" stroke=\"#9fc3ea\" stroke-width=\"1.5\"></path><rect x=\"340\" y=\"200\" width=\"16\" height=\"44\" rx=\"6\" fill=\"#173f7a\"></rect><path d=\"M348 190v8M348 246v8\" stroke=\"#ffb547\" stroke-width=\"3\" stroke-linecap=\"round\"></path></g>\n<g transform=\"translate(335 161)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#e0533d\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>"], "dev": ["<rect x=\"0\" y=\"262\" width=\"390\" height=\"56\" fill=\"#f2cbd5\"></rect>\n<g><circle cx=\"42\" cy=\"222\" r=\"22\" fill=\"#f7e3d2\" stroke=\"#7a2440\" stroke-width=\"2.5\"></circle><path d=\"M20 222a22 22 0 0 1 44 0z\" fill=\"#6b4a3a\"></path><circle cx=\"42\" cy=\"206\" r=\"3\" fill=\"#ffffff\"></circle></g>\n<g opacity=\"0.22\"><circle cx=\"118\" cy=\"222\" r=\"22\" fill=\"#f7e3d2\" stroke=\"#7a2440\" stroke-width=\"2.5\"></circle><path d=\"M118 200v44M96 222h44M100 210q18 6 36 0\" stroke=\"#7a2440\" stroke-width=\"2\" fill=\"none\"></path><path d=\"M96 222a22 22 0 0 1 44 0z\" fill=\"#6b4a3a\" opacity=\"0.6\"></path></g>\n<g opacity=\"0.22\"><circle cx=\"194\" cy=\"222\" r=\"22\" fill=\"#e9a3b4\" stroke=\"#7a2440\" stroke-width=\"2.5\"></circle><circle cx=\"194\" cy=\"216\" r=\"11\" fill=\"#fff4f6\"></circle><circle cx=\"215.0\" cy=\"222.0\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"208.8\" cy=\"236.8\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"194.0\" cy=\"243.0\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"179.2\" cy=\"236.9\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"173.0\" cy=\"222.0\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"179.1\" cy=\"207.2\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"194.0\" cy=\"201.0\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"208.8\" cy=\"207.1\" r=\"3\" fill=\"#7a2440\"></circle></g>\n<g opacity=\"0.22\"><circle cx=\"270\" cy=\"222\" r=\"22\" fill=\"#e9a3b4\" stroke=\"#7a2440\" stroke-width=\"2.5\"></circle><path d=\"M258 236q12-22 26-10\" stroke=\"#7a2440\" stroke-width=\"3\" fill=\"none\"></path><circle cx=\"266\" cy=\"214\" r=\"6\" fill=\"#fff4f6\"></circle><path d=\"M252 232a6 4 0 0 0 10 4\" stroke=\"#7a2440\" stroke-width=\"3\" fill=\"none\"></path></g>\n<g opacity=\"0.22\"><ellipse cx=\"338\" cy=\"222\" rx=\"16\" ry=\"12\" fill=\"#5a4a3a\"></ellipse><path d=\"M352 222q20-10 30 4q-14 0-30 2z\" fill=\"#5a4a3a\"></path><circle cx=\"332\" cy=\"218\" r=\"3\" fill=\"#ffffff\"></circle><circle cx=\"332\" cy=\"218\" r=\"1.5\" fill=\"#1a1a1a\"></circle></g>\n<g transform=\"translate(29 171)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#e0533d\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>", "<rect x=\"0\" y=\"262\" width=\"390\" height=\"56\" fill=\"#f2cbd5\"></rect>\n<g><circle cx=\"42\" cy=\"222\" r=\"22\" fill=\"#f7e3d2\" stroke=\"#7a2440\" stroke-width=\"2.5\"></circle><path d=\"M20 222a22 22 0 0 1 44 0z\" fill=\"#6b4a3a\"></path><circle cx=\"42\" cy=\"206\" r=\"3\" fill=\"#ffffff\"></circle></g>\n<g><circle cx=\"118\" cy=\"222\" r=\"22\" fill=\"#f7e3d2\" stroke=\"#7a2440\" stroke-width=\"2.5\"></circle><path d=\"M118 200v44M96 222h44M100 210q18 6 36 0\" stroke=\"#7a2440\" stroke-width=\"2\" fill=\"none\"></path><path d=\"M96 222a22 22 0 0 1 44 0z\" fill=\"#6b4a3a\" opacity=\"0.6\"></path></g>\n<g opacity=\"0.22\"><circle cx=\"194\" cy=\"222\" r=\"22\" fill=\"#e9a3b4\" stroke=\"#7a2440\" stroke-width=\"2.5\"></circle><circle cx=\"194\" cy=\"216\" r=\"11\" fill=\"#fff4f6\"></circle><circle cx=\"215.0\" cy=\"222.0\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"208.8\" cy=\"236.8\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"194.0\" cy=\"243.0\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"179.2\" cy=\"236.9\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"173.0\" cy=\"222.0\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"179.1\" cy=\"207.2\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"194.0\" cy=\"201.0\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"208.8\" cy=\"207.1\" r=\"3\" fill=\"#7a2440\"></circle></g>\n<g opacity=\"0.22\"><circle cx=\"270\" cy=\"222\" r=\"22\" fill=\"#e9a3b4\" stroke=\"#7a2440\" stroke-width=\"2.5\"></circle><path d=\"M258 236q12-22 26-10\" stroke=\"#7a2440\" stroke-width=\"3\" fill=\"none\"></path><circle cx=\"266\" cy=\"214\" r=\"6\" fill=\"#fff4f6\"></circle><path d=\"M252 232a6 4 0 0 0 10 4\" stroke=\"#7a2440\" stroke-width=\"3\" fill=\"none\"></path></g>\n<g opacity=\"0.22\"><ellipse cx=\"338\" cy=\"222\" rx=\"16\" ry=\"12\" fill=\"#5a4a3a\"></ellipse><path d=\"M352 222q20-10 30 4q-14 0-30 2z\" fill=\"#5a4a3a\"></path><circle cx=\"332\" cy=\"218\" r=\"3\" fill=\"#ffffff\"></circle><circle cx=\"332\" cy=\"218\" r=\"1.5\" fill=\"#1a1a1a\"></circle></g>\n<g transform=\"translate(105 171)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#e0533d\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>", "<rect x=\"0\" y=\"262\" width=\"390\" height=\"56\" fill=\"#f2cbd5\"></rect>\n<g><circle cx=\"42\" cy=\"222\" r=\"22\" fill=\"#f7e3d2\" stroke=\"#7a2440\" stroke-width=\"2.5\"></circle><path d=\"M20 222a22 22 0 0 1 44 0z\" fill=\"#6b4a3a\"></path><circle cx=\"42\" cy=\"206\" r=\"3\" fill=\"#ffffff\"></circle></g>\n<g><circle cx=\"118\" cy=\"222\" r=\"22\" fill=\"#f7e3d2\" stroke=\"#7a2440\" stroke-width=\"2.5\"></circle><path d=\"M118 200v44M96 222h44M100 210q18 6 36 0\" stroke=\"#7a2440\" stroke-width=\"2\" fill=\"none\"></path><path d=\"M96 222a22 22 0 0 1 44 0z\" fill=\"#6b4a3a\" opacity=\"0.6\"></path></g>\n<g><circle cx=\"194\" cy=\"222\" r=\"22\" fill=\"#e9a3b4\" stroke=\"#7a2440\" stroke-width=\"2.5\"></circle><circle cx=\"194\" cy=\"216\" r=\"11\" fill=\"#fff4f6\"></circle><circle cx=\"215.0\" cy=\"222.0\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"208.8\" cy=\"236.8\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"194.0\" cy=\"243.0\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"179.2\" cy=\"236.9\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"173.0\" cy=\"222.0\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"179.1\" cy=\"207.2\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"194.0\" cy=\"201.0\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"208.8\" cy=\"207.1\" r=\"3\" fill=\"#7a2440\"></circle></g>\n<g opacity=\"0.22\"><circle cx=\"270\" cy=\"222\" r=\"22\" fill=\"#e9a3b4\" stroke=\"#7a2440\" stroke-width=\"2.5\"></circle><path d=\"M258 236q12-22 26-10\" stroke=\"#7a2440\" stroke-width=\"3\" fill=\"none\"></path><circle cx=\"266\" cy=\"214\" r=\"6\" fill=\"#fff4f6\"></circle><path d=\"M252 232a6 4 0 0 0 10 4\" stroke=\"#7a2440\" stroke-width=\"3\" fill=\"none\"></path></g>\n<g opacity=\"0.22\"><ellipse cx=\"338\" cy=\"222\" rx=\"16\" ry=\"12\" fill=\"#5a4a3a\"></ellipse><path d=\"M352 222q20-10 30 4q-14 0-30 2z\" fill=\"#5a4a3a\"></path><circle cx=\"332\" cy=\"218\" r=\"3\" fill=\"#ffffff\"></circle><circle cx=\"332\" cy=\"218\" r=\"1.5\" fill=\"#1a1a1a\"></circle></g>\n<g transform=\"translate(181 171)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#e0533d\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>", "<rect x=\"0\" y=\"262\" width=\"390\" height=\"56\" fill=\"#f2cbd5\"></rect>\n<g><circle cx=\"42\" cy=\"222\" r=\"22\" fill=\"#f7e3d2\" stroke=\"#7a2440\" stroke-width=\"2.5\"></circle><path d=\"M20 222a22 22 0 0 1 44 0z\" fill=\"#6b4a3a\"></path><circle cx=\"42\" cy=\"206\" r=\"3\" fill=\"#ffffff\"></circle></g>\n<g><circle cx=\"118\" cy=\"222\" r=\"22\" fill=\"#f7e3d2\" stroke=\"#7a2440\" stroke-width=\"2.5\"></circle><path d=\"M118 200v44M96 222h44M100 210q18 6 36 0\" stroke=\"#7a2440\" stroke-width=\"2\" fill=\"none\"></path><path d=\"M96 222a22 22 0 0 1 44 0z\" fill=\"#6b4a3a\" opacity=\"0.6\"></path></g>\n<g><circle cx=\"194\" cy=\"222\" r=\"22\" fill=\"#e9a3b4\" stroke=\"#7a2440\" stroke-width=\"2.5\"></circle><circle cx=\"194\" cy=\"216\" r=\"11\" fill=\"#fff4f6\"></circle><circle cx=\"215.0\" cy=\"222.0\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"208.8\" cy=\"236.8\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"194.0\" cy=\"243.0\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"179.2\" cy=\"236.9\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"173.0\" cy=\"222.0\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"179.1\" cy=\"207.2\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"194.0\" cy=\"201.0\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"208.8\" cy=\"207.1\" r=\"3\" fill=\"#7a2440\"></circle></g>\n<g><circle cx=\"270\" cy=\"222\" r=\"22\" fill=\"#e9a3b4\" stroke=\"#7a2440\" stroke-width=\"2.5\"></circle><path d=\"M258 236q12-22 26-10\" stroke=\"#7a2440\" stroke-width=\"3\" fill=\"none\"></path><circle cx=\"266\" cy=\"214\" r=\"6\" fill=\"#fff4f6\"></circle><path d=\"M252 232a6 4 0 0 0 10 4\" stroke=\"#7a2440\" stroke-width=\"3\" fill=\"none\"></path></g>\n<g opacity=\"0.22\"><ellipse cx=\"338\" cy=\"222\" rx=\"16\" ry=\"12\" fill=\"#5a4a3a\"></ellipse><path d=\"M352 222q20-10 30 4q-14 0-30 2z\" fill=\"#5a4a3a\"></path><circle cx=\"332\" cy=\"218\" r=\"3\" fill=\"#ffffff\"></circle><circle cx=\"332\" cy=\"218\" r=\"1.5\" fill=\"#1a1a1a\"></circle></g>\n<g transform=\"translate(257 171)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#e0533d\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>", "<rect x=\"0\" y=\"262\" width=\"390\" height=\"56\" fill=\"#f2cbd5\"></rect>\n<g><circle cx=\"42\" cy=\"222\" r=\"22\" fill=\"#f7e3d2\" stroke=\"#7a2440\" stroke-width=\"2.5\"></circle><path d=\"M20 222a22 22 0 0 1 44 0z\" fill=\"#6b4a3a\"></path><circle cx=\"42\" cy=\"206\" r=\"3\" fill=\"#ffffff\"></circle></g>\n<g><circle cx=\"118\" cy=\"222\" r=\"22\" fill=\"#f7e3d2\" stroke=\"#7a2440\" stroke-width=\"2.5\"></circle><path d=\"M118 200v44M96 222h44M100 210q18 6 36 0\" stroke=\"#7a2440\" stroke-width=\"2\" fill=\"none\"></path><path d=\"M96 222a22 22 0 0 1 44 0z\" fill=\"#6b4a3a\" opacity=\"0.6\"></path></g>\n<g><circle cx=\"194\" cy=\"222\" r=\"22\" fill=\"#e9a3b4\" stroke=\"#7a2440\" stroke-width=\"2.5\"></circle><circle cx=\"194\" cy=\"216\" r=\"11\" fill=\"#fff4f6\"></circle><circle cx=\"215.0\" cy=\"222.0\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"208.8\" cy=\"236.8\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"194.0\" cy=\"243.0\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"179.2\" cy=\"236.9\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"173.0\" cy=\"222.0\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"179.1\" cy=\"207.2\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"194.0\" cy=\"201.0\" r=\"3\" fill=\"#7a2440\"></circle><circle cx=\"208.8\" cy=\"207.1\" r=\"3\" fill=\"#7a2440\"></circle></g>\n<g><circle cx=\"270\" cy=\"222\" r=\"22\" fill=\"#e9a3b4\" stroke=\"#7a2440\" stroke-width=\"2.5\"></circle><path d=\"M258 236q12-22 26-10\" stroke=\"#7a2440\" stroke-width=\"3\" fill=\"none\"></path><circle cx=\"266\" cy=\"214\" r=\"6\" fill=\"#fff4f6\"></circle><path d=\"M252 232a6 4 0 0 0 10 4\" stroke=\"#7a2440\" stroke-width=\"3\" fill=\"none\"></path></g>\n<g><ellipse cx=\"338\" cy=\"222\" rx=\"16\" ry=\"12\" fill=\"#5a4a3a\"></ellipse><path d=\"M352 222q20-10 30 4q-14 0-30 2z\" fill=\"#5a4a3a\"></path><circle cx=\"332\" cy=\"218\" r=\"3\" fill=\"#ffffff\"></circle><circle cx=\"332\" cy=\"218\" r=\"1.5\" fill=\"#1a1a1a\"></circle></g>\n<g transform=\"translate(333 179)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#e0533d\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>"], "resp": ["<rect x=\"0\" y=\"262\" width=\"390\" height=\"56\" fill=\"#dcd3f2\"></rect>\n<g><path d=\"M20 222q22-20 44 0q-22 20-44 0z\" fill=\"#ffffff\" stroke=\"#3f2a7a\" stroke-width=\"2.5\"></path><circle cx=\"42\" cy=\"222\" r=\"8\" fill=\"#7350c4\"></circle><circle cx=\"42\" cy=\"222\" r=\"3\" fill=\"#1a1a2a\"></circle><path d=\"M6 206l10 6M4 222h10M6 238l10-6\" stroke=\"#ffb547\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path></g>\n<g opacity=\"0.22\"><circle cx=\"94\" cy=\"222\" r=\"9\" fill=\"#b9a8ff\" stroke=\"#3f2a7a\" stroke-width=\"2\"></circle><path d=\"M86 214l-8-8M86 230l-8 8M103 222h44\" stroke=\"#3f2a7a\" stroke-width=\"2.5\"></path><rect x=\"108\" y=\"218\" width=\"8\" height=\"8\" rx=\"3\" fill=\"#e9e1ff\" stroke=\"#3f2a7a\" stroke-width=\"1.5\"></rect><rect x=\"120\" y=\"218\" width=\"8\" height=\"8\" rx=\"3\" fill=\"#e9e1ff\" stroke=\"#3f2a7a\" stroke-width=\"1.5\"></rect><rect x=\"132\" y=\"218\" width=\"8\" height=\"8\" rx=\"3\" fill=\"#e9e1ff\" stroke=\"#3f2a7a\" stroke-width=\"1.5\"></rect><path d=\"M147 222l6-6M147 222l6 6\" stroke=\"#3f2a7a\" stroke-width=\"2\"></path><path d=\"M124 204l-4 8h6l-4 8\" stroke=\"#ffb547\" stroke-width=\"2.5\" fill=\"none\"></path></g>\n<g opacity=\"0.22\"><path d=\"M178 230q-8-26 18-28q8-10 22-2q16 2 14 20q2 14-14 14h-32q-8 0-8-4z\" fill=\"#f2c7d6\" stroke=\"#7a2440\" stroke-width=\"2.5\"></path><path d=\"M196 206q6 10-2 18M210 204q-6 14 6 20\" stroke=\"#7a2440\" stroke-width=\"2\" fill=\"none\"></path></g>\n<g opacity=\"0.22\"><rect x=\"248\" y=\"208\" width=\"44\" height=\"28\" rx=\"14\" fill=\"#e0533d\"></rect><path d=\"M258 210v24M266 210v24M274 210v24M282 210v24\" stroke=\"#b3321f\" stroke-width=\"2\"></path><path d=\"M240 222h6M294 222h6M242 216l-4 6 4 6M298 216l4 6-4 6\" stroke=\"#3f2a7a\" stroke-width=\"2.5\" fill=\"none\"></path></g>\n<g opacity=\"0.22\"><path d=\"M320 236q-14-14 0-24q14 10 28 0q14 10 0 24q-14 10-28 0z\" fill=\"none\" stroke=\"#7350c4\" stroke-width=\"2\" stroke-dasharray=\"4 3\"></path><ellipse cx=\"334\" cy=\"224\" rx=\"10\" ry=\"6\" fill=\"#ffd23f\" stroke=\"#3a2a10\" stroke-width=\"1.5\"></ellipse><path d=\"M330 219v10M336 219v10\" stroke=\"#3a2a10\" stroke-width=\"2.5\"></path><ellipse cx=\"330\" cy=\"215\" rx=\"6\" ry=\"4\" fill=\"#ffffff\" opacity=\"0.85\"></ellipse><ellipse cx=\"338\" cy=\"215\" rx=\"6\" ry=\"4\" fill=\"#ffffff\" opacity=\"0.85\"></ellipse></g>\n<g transform=\"translate(29 177)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#e0533d\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>", "<rect x=\"0\" y=\"262\" width=\"390\" height=\"56\" fill=\"#dcd3f2\"></rect>\n<g><path d=\"M20 222q22-20 44 0q-22 20-44 0z\" fill=\"#ffffff\" stroke=\"#3f2a7a\" stroke-width=\"2.5\"></path><circle cx=\"42\" cy=\"222\" r=\"8\" fill=\"#7350c4\"></circle><circle cx=\"42\" cy=\"222\" r=\"3\" fill=\"#1a1a2a\"></circle><path d=\"M6 206l10 6M4 222h10M6 238l10-6\" stroke=\"#ffb547\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path></g>\n<g><circle cx=\"94\" cy=\"222\" r=\"9\" fill=\"#b9a8ff\" stroke=\"#3f2a7a\" stroke-width=\"2\"></circle><path d=\"M86 214l-8-8M86 230l-8 8M103 222h44\" stroke=\"#3f2a7a\" stroke-width=\"2.5\"></path><rect x=\"108\" y=\"218\" width=\"8\" height=\"8\" rx=\"3\" fill=\"#e9e1ff\" stroke=\"#3f2a7a\" stroke-width=\"1.5\"></rect><rect x=\"120\" y=\"218\" width=\"8\" height=\"8\" rx=\"3\" fill=\"#e9e1ff\" stroke=\"#3f2a7a\" stroke-width=\"1.5\"></rect><rect x=\"132\" y=\"218\" width=\"8\" height=\"8\" rx=\"3\" fill=\"#e9e1ff\" stroke=\"#3f2a7a\" stroke-width=\"1.5\"></rect><path d=\"M147 222l6-6M147 222l6 6\" stroke=\"#3f2a7a\" stroke-width=\"2\"></path><path d=\"M124 204l-4 8h6l-4 8\" stroke=\"#ffb547\" stroke-width=\"2.5\" fill=\"none\"></path></g>\n<g opacity=\"0.22\"><path d=\"M178 230q-8-26 18-28q8-10 22-2q16 2 14 20q2 14-14 14h-32q-8 0-8-4z\" fill=\"#f2c7d6\" stroke=\"#7a2440\" stroke-width=\"2.5\"></path><path d=\"M196 206q6 10-2 18M210 204q-6 14 6 20\" stroke=\"#7a2440\" stroke-width=\"2\" fill=\"none\"></path></g>\n<g opacity=\"0.22\"><rect x=\"248\" y=\"208\" width=\"44\" height=\"28\" rx=\"14\" fill=\"#e0533d\"></rect><path d=\"M258 210v24M266 210v24M274 210v24M282 210v24\" stroke=\"#b3321f\" stroke-width=\"2\"></path><path d=\"M240 222h6M294 222h6M242 216l-4 6 4 6M298 216l4 6-4 6\" stroke=\"#3f2a7a\" stroke-width=\"2.5\" fill=\"none\"></path></g>\n<g opacity=\"0.22\"><path d=\"M320 236q-14-14 0-24q14 10 28 0q14 10 0 24q-14 10-28 0z\" fill=\"none\" stroke=\"#7350c4\" stroke-width=\"2\" stroke-dasharray=\"4 3\"></path><ellipse cx=\"334\" cy=\"224\" rx=\"10\" ry=\"6\" fill=\"#ffd23f\" stroke=\"#3a2a10\" stroke-width=\"1.5\"></ellipse><path d=\"M330 219v10M336 219v10\" stroke=\"#3a2a10\" stroke-width=\"2.5\"></path><ellipse cx=\"330\" cy=\"215\" rx=\"6\" ry=\"4\" fill=\"#ffffff\" opacity=\"0.85\"></ellipse><ellipse cx=\"338\" cy=\"215\" rx=\"6\" ry=\"4\" fill=\"#ffffff\" opacity=\"0.85\"></ellipse></g>\n<g transform=\"translate(107 177)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#e0533d\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>", "<rect x=\"0\" y=\"262\" width=\"390\" height=\"56\" fill=\"#dcd3f2\"></rect>\n<g><path d=\"M20 222q22-20 44 0q-22 20-44 0z\" fill=\"#ffffff\" stroke=\"#3f2a7a\" stroke-width=\"2.5\"></path><circle cx=\"42\" cy=\"222\" r=\"8\" fill=\"#7350c4\"></circle><circle cx=\"42\" cy=\"222\" r=\"3\" fill=\"#1a1a2a\"></circle><path d=\"M6 206l10 6M4 222h10M6 238l10-6\" stroke=\"#ffb547\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path></g>\n<g><circle cx=\"94\" cy=\"222\" r=\"9\" fill=\"#b9a8ff\" stroke=\"#3f2a7a\" stroke-width=\"2\"></circle><path d=\"M86 214l-8-8M86 230l-8 8M103 222h44\" stroke=\"#3f2a7a\" stroke-width=\"2.5\"></path><rect x=\"108\" y=\"218\" width=\"8\" height=\"8\" rx=\"3\" fill=\"#e9e1ff\" stroke=\"#3f2a7a\" stroke-width=\"1.5\"></rect><rect x=\"120\" y=\"218\" width=\"8\" height=\"8\" rx=\"3\" fill=\"#e9e1ff\" stroke=\"#3f2a7a\" stroke-width=\"1.5\"></rect><rect x=\"132\" y=\"218\" width=\"8\" height=\"8\" rx=\"3\" fill=\"#e9e1ff\" stroke=\"#3f2a7a\" stroke-width=\"1.5\"></rect><path d=\"M147 222l6-6M147 222l6 6\" stroke=\"#3f2a7a\" stroke-width=\"2\"></path><path d=\"M124 204l-4 8h6l-4 8\" stroke=\"#ffb547\" stroke-width=\"2.5\" fill=\"none\"></path></g>\n<g><path d=\"M178 230q-8-26 18-28q8-10 22-2q16 2 14 20q2 14-14 14h-32q-8 0-8-4z\" fill=\"#f2c7d6\" stroke=\"#7a2440\" stroke-width=\"2.5\"></path><path d=\"M196 206q6 10-2 18M210 204q-6 14 6 20\" stroke=\"#7a2440\" stroke-width=\"2\" fill=\"none\"></path></g>\n<g opacity=\"0.22\"><rect x=\"248\" y=\"208\" width=\"44\" height=\"28\" rx=\"14\" fill=\"#e0533d\"></rect><path d=\"M258 210v24M266 210v24M274 210v24M282 210v24\" stroke=\"#b3321f\" stroke-width=\"2\"></path><path d=\"M240 222h6M294 222h6M242 216l-4 6 4 6M298 216l4 6-4 6\" stroke=\"#3f2a7a\" stroke-width=\"2.5\" fill=\"none\"></path></g>\n<g opacity=\"0.22\"><path d=\"M320 236q-14-14 0-24q14 10 28 0q14 10 0 24q-14 10-28 0z\" fill=\"none\" stroke=\"#7350c4\" stroke-width=\"2\" stroke-dasharray=\"4 3\"></path><ellipse cx=\"334\" cy=\"224\" rx=\"10\" ry=\"6\" fill=\"#ffd23f\" stroke=\"#3a2a10\" stroke-width=\"1.5\"></ellipse><path d=\"M330 219v10M336 219v10\" stroke=\"#3a2a10\" stroke-width=\"2.5\"></path><ellipse cx=\"330\" cy=\"215\" rx=\"6\" ry=\"4\" fill=\"#ffffff\" opacity=\"0.85\"></ellipse><ellipse cx=\"338\" cy=\"215\" rx=\"6\" ry=\"4\" fill=\"#ffffff\" opacity=\"0.85\"></ellipse></g>\n<g transform=\"translate(191 167)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#e0533d\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>", "<rect x=\"0\" y=\"262\" width=\"390\" height=\"56\" fill=\"#dcd3f2\"></rect>\n<g><path d=\"M20 222q22-20 44 0q-22 20-44 0z\" fill=\"#ffffff\" stroke=\"#3f2a7a\" stroke-width=\"2.5\"></path><circle cx=\"42\" cy=\"222\" r=\"8\" fill=\"#7350c4\"></circle><circle cx=\"42\" cy=\"222\" r=\"3\" fill=\"#1a1a2a\"></circle><path d=\"M6 206l10 6M4 222h10M6 238l10-6\" stroke=\"#ffb547\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path></g>\n<g><circle cx=\"94\" cy=\"222\" r=\"9\" fill=\"#b9a8ff\" stroke=\"#3f2a7a\" stroke-width=\"2\"></circle><path d=\"M86 214l-8-8M86 230l-8 8M103 222h44\" stroke=\"#3f2a7a\" stroke-width=\"2.5\"></path><rect x=\"108\" y=\"218\" width=\"8\" height=\"8\" rx=\"3\" fill=\"#e9e1ff\" stroke=\"#3f2a7a\" stroke-width=\"1.5\"></rect><rect x=\"120\" y=\"218\" width=\"8\" height=\"8\" rx=\"3\" fill=\"#e9e1ff\" stroke=\"#3f2a7a\" stroke-width=\"1.5\"></rect><rect x=\"132\" y=\"218\" width=\"8\" height=\"8\" rx=\"3\" fill=\"#e9e1ff\" stroke=\"#3f2a7a\" stroke-width=\"1.5\"></rect><path d=\"M147 222l6-6M147 222l6 6\" stroke=\"#3f2a7a\" stroke-width=\"2\"></path><path d=\"M124 204l-4 8h6l-4 8\" stroke=\"#ffb547\" stroke-width=\"2.5\" fill=\"none\"></path></g>\n<g><path d=\"M178 230q-8-26 18-28q8-10 22-2q16 2 14 20q2 14-14 14h-32q-8 0-8-4z\" fill=\"#f2c7d6\" stroke=\"#7a2440\" stroke-width=\"2.5\"></path><path d=\"M196 206q6 10-2 18M210 204q-6 14 6 20\" stroke=\"#7a2440\" stroke-width=\"2\" fill=\"none\"></path></g>\n<g><rect x=\"248\" y=\"208\" width=\"44\" height=\"28\" rx=\"14\" fill=\"#e0533d\"></rect><path d=\"M258 210v24M266 210v24M274 210v24M282 210v24\" stroke=\"#b3321f\" stroke-width=\"2\"></path><path d=\"M240 222h6M294 222h6M242 216l-4 6 4 6M298 216l4 6-4 6\" stroke=\"#3f2a7a\" stroke-width=\"2.5\" fill=\"none\"></path></g>\n<g opacity=\"0.22\"><path d=\"M320 236q-14-14 0-24q14 10 28 0q14 10 0 24q-14 10-28 0z\" fill=\"none\" stroke=\"#7350c4\" stroke-width=\"2\" stroke-dasharray=\"4 3\"></path><ellipse cx=\"334\" cy=\"224\" rx=\"10\" ry=\"6\" fill=\"#ffd23f\" stroke=\"#3a2a10\" stroke-width=\"1.5\"></ellipse><path d=\"M330 219v10M336 219v10\" stroke=\"#3a2a10\" stroke-width=\"2.5\"></path><ellipse cx=\"330\" cy=\"215\" rx=\"6\" ry=\"4\" fill=\"#ffffff\" opacity=\"0.85\"></ellipse><ellipse cx=\"338\" cy=\"215\" rx=\"6\" ry=\"4\" fill=\"#ffffff\" opacity=\"0.85\"></ellipse></g>\n<g transform=\"translate(257 177)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#e0533d\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>", "<rect x=\"0\" y=\"262\" width=\"390\" height=\"56\" fill=\"#dcd3f2\"></rect>\n<g><path d=\"M20 222q22-20 44 0q-22 20-44 0z\" fill=\"#ffffff\" stroke=\"#3f2a7a\" stroke-width=\"2.5\"></path><circle cx=\"42\" cy=\"222\" r=\"8\" fill=\"#7350c4\"></circle><circle cx=\"42\" cy=\"222\" r=\"3\" fill=\"#1a1a2a\"></circle><path d=\"M6 206l10 6M4 222h10M6 238l10-6\" stroke=\"#ffb547\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path></g>\n<g><circle cx=\"94\" cy=\"222\" r=\"9\" fill=\"#b9a8ff\" stroke=\"#3f2a7a\" stroke-width=\"2\"></circle><path d=\"M86 214l-8-8M86 230l-8 8M103 222h44\" stroke=\"#3f2a7a\" stroke-width=\"2.5\"></path><rect x=\"108\" y=\"218\" width=\"8\" height=\"8\" rx=\"3\" fill=\"#e9e1ff\" stroke=\"#3f2a7a\" stroke-width=\"1.5\"></rect><rect x=\"120\" y=\"218\" width=\"8\" height=\"8\" rx=\"3\" fill=\"#e9e1ff\" stroke=\"#3f2a7a\" stroke-width=\"1.5\"></rect><rect x=\"132\" y=\"218\" width=\"8\" height=\"8\" rx=\"3\" fill=\"#e9e1ff\" stroke=\"#3f2a7a\" stroke-width=\"1.5\"></rect><path d=\"M147 222l6-6M147 222l6 6\" stroke=\"#3f2a7a\" stroke-width=\"2\"></path><path d=\"M124 204l-4 8h6l-4 8\" stroke=\"#ffb547\" stroke-width=\"2.5\" fill=\"none\"></path></g>\n<g><path d=\"M178 230q-8-26 18-28q8-10 22-2q16 2 14 20q2 14-14 14h-32q-8 0-8-4z\" fill=\"#f2c7d6\" stroke=\"#7a2440\" stroke-width=\"2.5\"></path><path d=\"M196 206q6 10-2 18M210 204q-6 14 6 20\" stroke=\"#7a2440\" stroke-width=\"2\" fill=\"none\"></path></g>\n<g><rect x=\"248\" y=\"208\" width=\"44\" height=\"28\" rx=\"14\" fill=\"#e0533d\"></rect><path d=\"M258 210v24M266 210v24M274 210v24M282 210v24\" stroke=\"#b3321f\" stroke-width=\"2\"></path><path d=\"M240 222h6M294 222h6M242 216l-4 6 4 6M298 216l4 6-4 6\" stroke=\"#3f2a7a\" stroke-width=\"2.5\" fill=\"none\"></path></g>\n<g><path d=\"M320 236q-14-14 0-24q14 10 28 0q14 10 0 24q-14 10-28 0z\" fill=\"none\" stroke=\"#7350c4\" stroke-width=\"2\" stroke-dasharray=\"4 3\"></path><ellipse cx=\"334\" cy=\"224\" rx=\"10\" ry=\"6\" fill=\"#ffd23f\" stroke=\"#3a2a10\" stroke-width=\"1.5\"></ellipse><path d=\"M330 219v10M336 219v10\" stroke=\"#3a2a10\" stroke-width=\"2.5\"></path><ellipse cx=\"330\" cy=\"215\" rx=\"6\" ry=\"4\" fill=\"#ffffff\" opacity=\"0.85\"></ellipse><ellipse cx=\"338\" cy=\"215\" rx=\"6\" ry=\"4\" fill=\"#ffffff\" opacity=\"0.85\"></ellipse></g>\n<g transform=\"translate(321 175)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#e0533d\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>"], "plant": ["<rect x=\"0\" y=\"248\" width=\"390\" height=\"70\" fill=\"#d9b48a\"></rect><path d=\"M0 248H390\" stroke=\"#9a6a3a\" stroke-width=\"3\"></path>\n<circle cx=\"356\" cy=\"90\" r=\"16\" fill=\"#ffd23f\"></circle><path d=\"M356 114v10M334 106l-8 8M378 106l8 8\" stroke=\"#ffd23f\" stroke-width=\"3\" stroke-linecap=\"round\"></path>\n<g><ellipse cx=\"42\" cy=\"262\" rx=\"11\" ry=\"7\" fill=\"#8a5a2a\" stroke=\"#5a3a1a\" stroke-width=\"2\"></ellipse><path d=\"M36 260q6-4 12 0\" stroke=\"#d9b48a\" stroke-width=\"1.5\" fill=\"none\"></path></g>\n<g opacity=\"0.22\"><ellipse cx=\"114\" cy=\"262\" rx=\"11\" ry=\"7\" fill=\"#8a5a2a\"></ellipse><path d=\"M114 258q0-14 6-22\" stroke=\"#4f8a2a\" stroke-width=\"3\" fill=\"none\"></path><path d=\"M120 236q8-6 12 0q-6 6-12 0z\" fill=\"#7fc24a\"></path><path d=\"M112 266q-6 4-10 10M116 266q4 6 4 12\" stroke=\"#f2ece0\" stroke-width=\"2\" fill=\"none\"></path></g>\n<g opacity=\"0.22\"><path d=\"M190 248q0-30 18-50\" stroke=\"#3f7a22\" stroke-width=\"4\" fill=\"none\"></path><path d=\"M208 198q12-10 22-2q-10 10-22 2z\" fill=\"#6ab43e\"></path><path d=\"M196 226q-14-6-20 2q12 6 20-2z\" fill=\"#6ab43e\"></path><path d=\"M220 186l14-12\" stroke=\"#ffd23f\" stroke-width=\"2\" stroke-dasharray=\"3 3\"></path></g>\n<g opacity=\"0.22\"><path d=\"M268 248v-58\" stroke=\"#3f7a22\" stroke-width=\"4\"></path><path d=\"M268 220q-16-8-22 2q14 6 22-2zM268 206q16-8 22 2q-14 6-22-2z\" fill=\"#6ab43e\"></path><ellipse cx=\"268\" cy=\"184\" rx=\"6\" ry=\"9\" fill=\"#9a5fc0\"></ellipse><path d=\"M262 188q6 6 12 0\" stroke=\"#3f7a22\" stroke-width=\"2.5\" fill=\"none\"></path></g>\n<g opacity=\"0.22\"><path d=\"M340 248v-60\" stroke=\"#3f7a22\" stroke-width=\"4\"></path><path d=\"M340 222q-16-8-22 2q14 6 22-2z\" fill=\"#6ab43e\"></path><ellipse cx=\"340.0\" cy=\"169.0\" rx=\"7\" ry=\"7\" fill=\"#c77ad8\"></ellipse><ellipse cx=\"350.5\" cy=\"176.6\" rx=\"7\" ry=\"7\" fill=\"#c77ad8\"></ellipse><ellipse cx=\"346.5\" cy=\"188.9\" rx=\"7\" ry=\"7\" fill=\"#c77ad8\"></ellipse><ellipse cx=\"333.5\" cy=\"188.9\" rx=\"7\" ry=\"7\" fill=\"#c77ad8\"></ellipse><ellipse cx=\"329.5\" cy=\"176.6\" rx=\"7\" ry=\"7\" fill=\"#c77ad8\"></ellipse><circle cx=\"340\" cy=\"180\" r=\"6\" fill=\"#ffd23f\"></circle><circle cx=\"356\" cy=\"214\" r=\"7\" fill=\"#e0533d\"></circle><path d=\"M352 208l4 4\" stroke=\"#3f7a22\" stroke-width=\"2\"></path></g>\n<g transform=\"translate(29 217)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#7a2f8a\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>", "<rect x=\"0\" y=\"248\" width=\"390\" height=\"70\" fill=\"#d9b48a\"></rect><path d=\"M0 248H390\" stroke=\"#9a6a3a\" stroke-width=\"3\"></path>\n<circle cx=\"356\" cy=\"90\" r=\"16\" fill=\"#ffd23f\"></circle><path d=\"M356 114v10M334 106l-8 8M378 106l8 8\" stroke=\"#ffd23f\" stroke-width=\"3\" stroke-linecap=\"round\"></path>\n<g><ellipse cx=\"42\" cy=\"262\" rx=\"11\" ry=\"7\" fill=\"#8a5a2a\" stroke=\"#5a3a1a\" stroke-width=\"2\"></ellipse><path d=\"M36 260q6-4 12 0\" stroke=\"#d9b48a\" stroke-width=\"1.5\" fill=\"none\"></path></g>\n<g><ellipse cx=\"114\" cy=\"262\" rx=\"11\" ry=\"7\" fill=\"#8a5a2a\"></ellipse><path d=\"M114 258q0-14 6-22\" stroke=\"#4f8a2a\" stroke-width=\"3\" fill=\"none\"></path><path d=\"M120 236q8-6 12 0q-6 6-12 0z\" fill=\"#7fc24a\"></path><path d=\"M112 266q-6 4-10 10M116 266q4 6 4 12\" stroke=\"#f2ece0\" stroke-width=\"2\" fill=\"none\"></path></g>\n<g opacity=\"0.22\"><path d=\"M190 248q0-30 18-50\" stroke=\"#3f7a22\" stroke-width=\"4\" fill=\"none\"></path><path d=\"M208 198q12-10 22-2q-10 10-22 2z\" fill=\"#6ab43e\"></path><path d=\"M196 226q-14-6-20 2q12 6 20-2z\" fill=\"#6ab43e\"></path><path d=\"M220 186l14-12\" stroke=\"#ffd23f\" stroke-width=\"2\" stroke-dasharray=\"3 3\"></path></g>\n<g opacity=\"0.22\"><path d=\"M268 248v-58\" stroke=\"#3f7a22\" stroke-width=\"4\"></path><path d=\"M268 220q-16-8-22 2q14 6 22-2zM268 206q16-8 22 2q-14 6-22-2z\" fill=\"#6ab43e\"></path><ellipse cx=\"268\" cy=\"184\" rx=\"6\" ry=\"9\" fill=\"#9a5fc0\"></ellipse><path d=\"M262 188q6 6 12 0\" stroke=\"#3f7a22\" stroke-width=\"2.5\" fill=\"none\"></path></g>\n<g opacity=\"0.22\"><path d=\"M340 248v-60\" stroke=\"#3f7a22\" stroke-width=\"4\"></path><path d=\"M340 222q-16-8-22 2q14 6 22-2z\" fill=\"#6ab43e\"></path><ellipse cx=\"340.0\" cy=\"169.0\" rx=\"7\" ry=\"7\" fill=\"#c77ad8\"></ellipse><ellipse cx=\"350.5\" cy=\"176.6\" rx=\"7\" ry=\"7\" fill=\"#c77ad8\"></ellipse><ellipse cx=\"346.5\" cy=\"188.9\" rx=\"7\" ry=\"7\" fill=\"#c77ad8\"></ellipse><ellipse cx=\"333.5\" cy=\"188.9\" rx=\"7\" ry=\"7\" fill=\"#c77ad8\"></ellipse><ellipse cx=\"329.5\" cy=\"176.6\" rx=\"7\" ry=\"7\" fill=\"#c77ad8\"></ellipse><circle cx=\"340\" cy=\"180\" r=\"6\" fill=\"#ffd23f\"></circle><circle cx=\"356\" cy=\"214\" r=\"7\" fill=\"#e0533d\"></circle><path d=\"M352 208l4 4\" stroke=\"#3f7a22\" stroke-width=\"2\"></path></g>\n<g transform=\"translate(107 201)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#7a2f8a\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>", "<rect x=\"0\" y=\"248\" width=\"390\" height=\"70\" fill=\"#d9b48a\"></rect><path d=\"M0 248H390\" stroke=\"#9a6a3a\" stroke-width=\"3\"></path>\n<circle cx=\"356\" cy=\"90\" r=\"16\" fill=\"#ffd23f\"></circle><path d=\"M356 114v10M334 106l-8 8M378 106l8 8\" stroke=\"#ffd23f\" stroke-width=\"3\" stroke-linecap=\"round\"></path>\n<g><ellipse cx=\"42\" cy=\"262\" rx=\"11\" ry=\"7\" fill=\"#8a5a2a\" stroke=\"#5a3a1a\" stroke-width=\"2\"></ellipse><path d=\"M36 260q6-4 12 0\" stroke=\"#d9b48a\" stroke-width=\"1.5\" fill=\"none\"></path></g>\n<g><ellipse cx=\"114\" cy=\"262\" rx=\"11\" ry=\"7\" fill=\"#8a5a2a\"></ellipse><path d=\"M114 258q0-14 6-22\" stroke=\"#4f8a2a\" stroke-width=\"3\" fill=\"none\"></path><path d=\"M120 236q8-6 12 0q-6 6-12 0z\" fill=\"#7fc24a\"></path><path d=\"M112 266q-6 4-10 10M116 266q4 6 4 12\" stroke=\"#f2ece0\" stroke-width=\"2\" fill=\"none\"></path></g>\n<g><path d=\"M190 248q0-30 18-50\" stroke=\"#3f7a22\" stroke-width=\"4\" fill=\"none\"></path><path d=\"M208 198q12-10 22-2q-10 10-22 2z\" fill=\"#6ab43e\"></path><path d=\"M196 226q-14-6-20 2q12 6 20-2z\" fill=\"#6ab43e\"></path><path d=\"M220 186l14-12\" stroke=\"#ffd23f\" stroke-width=\"2\" stroke-dasharray=\"3 3\"></path></g>\n<g opacity=\"0.22\"><path d=\"M268 248v-58\" stroke=\"#3f7a22\" stroke-width=\"4\"></path><path d=\"M268 220q-16-8-22 2q14 6 22-2zM268 206q16-8 22 2q-14 6-22-2z\" fill=\"#6ab43e\"></path><ellipse cx=\"268\" cy=\"184\" rx=\"6\" ry=\"9\" fill=\"#9a5fc0\"></ellipse><path d=\"M262 188q6 6 12 0\" stroke=\"#3f7a22\" stroke-width=\"2.5\" fill=\"none\"></path></g>\n<g opacity=\"0.22\"><path d=\"M340 248v-60\" stroke=\"#3f7a22\" stroke-width=\"4\"></path><path d=\"M340 222q-16-8-22 2q14 6 22-2z\" fill=\"#6ab43e\"></path><ellipse cx=\"340.0\" cy=\"169.0\" rx=\"7\" ry=\"7\" fill=\"#c77ad8\"></ellipse><ellipse cx=\"350.5\" cy=\"176.6\" rx=\"7\" ry=\"7\" fill=\"#c77ad8\"></ellipse><ellipse cx=\"346.5\" cy=\"188.9\" rx=\"7\" ry=\"7\" fill=\"#c77ad8\"></ellipse><ellipse cx=\"333.5\" cy=\"188.9\" rx=\"7\" ry=\"7\" fill=\"#c77ad8\"></ellipse><ellipse cx=\"329.5\" cy=\"176.6\" rx=\"7\" ry=\"7\" fill=\"#c77ad8\"></ellipse><circle cx=\"340\" cy=\"180\" r=\"6\" fill=\"#ffd23f\"></circle><circle cx=\"356\" cy=\"214\" r=\"7\" fill=\"#e0533d\"></circle><path d=\"M352 208l4 4\" stroke=\"#3f7a22\" stroke-width=\"2\"></path></g>\n<g transform=\"translate(195 157)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#7a2f8a\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>", "<rect x=\"0\" y=\"248\" width=\"390\" height=\"70\" fill=\"#d9b48a\"></rect><path d=\"M0 248H390\" stroke=\"#9a6a3a\" stroke-width=\"3\"></path>\n<circle cx=\"356\" cy=\"90\" r=\"16\" fill=\"#ffd23f\"></circle><path d=\"M356 114v10M334 106l-8 8M378 106l8 8\" stroke=\"#ffd23f\" stroke-width=\"3\" stroke-linecap=\"round\"></path>\n<g><ellipse cx=\"42\" cy=\"262\" rx=\"11\" ry=\"7\" fill=\"#8a5a2a\" stroke=\"#5a3a1a\" stroke-width=\"2\"></ellipse><path d=\"M36 260q6-4 12 0\" stroke=\"#d9b48a\" stroke-width=\"1.5\" fill=\"none\"></path></g>\n<g><ellipse cx=\"114\" cy=\"262\" rx=\"11\" ry=\"7\" fill=\"#8a5a2a\"></ellipse><path d=\"M114 258q0-14 6-22\" stroke=\"#4f8a2a\" stroke-width=\"3\" fill=\"none\"></path><path d=\"M120 236q8-6 12 0q-6 6-12 0z\" fill=\"#7fc24a\"></path><path d=\"M112 266q-6 4-10 10M116 266q4 6 4 12\" stroke=\"#f2ece0\" stroke-width=\"2\" fill=\"none\"></path></g>\n<g><path d=\"M190 248q0-30 18-50\" stroke=\"#3f7a22\" stroke-width=\"4\" fill=\"none\"></path><path d=\"M208 198q12-10 22-2q-10 10-22 2z\" fill=\"#6ab43e\"></path><path d=\"M196 226q-14-6-20 2q12 6 20-2z\" fill=\"#6ab43e\"></path><path d=\"M220 186l14-12\" stroke=\"#ffd23f\" stroke-width=\"2\" stroke-dasharray=\"3 3\"></path></g>\n<g><path d=\"M268 248v-58\" stroke=\"#3f7a22\" stroke-width=\"4\"></path><path d=\"M268 220q-16-8-22 2q14 6 22-2zM268 206q16-8 22 2q-14 6-22-2z\" fill=\"#6ab43e\"></path><ellipse cx=\"268\" cy=\"184\" rx=\"6\" ry=\"9\" fill=\"#9a5fc0\"></ellipse><path d=\"M262 188q6 6 12 0\" stroke=\"#3f7a22\" stroke-width=\"2.5\" fill=\"none\"></path></g>\n<g opacity=\"0.22\"><path d=\"M340 248v-60\" stroke=\"#3f7a22\" stroke-width=\"4\"></path><path d=\"M340 222q-16-8-22 2q14 6 22-2z\" fill=\"#6ab43e\"></path><ellipse cx=\"340.0\" cy=\"169.0\" rx=\"7\" ry=\"7\" fill=\"#c77ad8\"></ellipse><ellipse cx=\"350.5\" cy=\"176.6\" rx=\"7\" ry=\"7\" fill=\"#c77ad8\"></ellipse><ellipse cx=\"346.5\" cy=\"188.9\" rx=\"7\" ry=\"7\" fill=\"#c77ad8\"></ellipse><ellipse cx=\"333.5\" cy=\"188.9\" rx=\"7\" ry=\"7\" fill=\"#c77ad8\"></ellipse><ellipse cx=\"329.5\" cy=\"176.6\" rx=\"7\" ry=\"7\" fill=\"#c77ad8\"></ellipse><circle cx=\"340\" cy=\"180\" r=\"6\" fill=\"#ffd23f\"></circle><circle cx=\"356\" cy=\"214\" r=\"7\" fill=\"#e0533d\"></circle><path d=\"M352 208l4 4\" stroke=\"#3f7a22\" stroke-width=\"2\"></path></g>\n<g transform=\"translate(255 145)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#7a2f8a\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>", "<rect x=\"0\" y=\"248\" width=\"390\" height=\"70\" fill=\"#d9b48a\"></rect><path d=\"M0 248H390\" stroke=\"#9a6a3a\" stroke-width=\"3\"></path>\n<circle cx=\"356\" cy=\"90\" r=\"16\" fill=\"#ffd23f\"></circle><path d=\"M356 114v10M334 106l-8 8M378 106l8 8\" stroke=\"#ffd23f\" stroke-width=\"3\" stroke-linecap=\"round\"></path>\n<g><ellipse cx=\"42\" cy=\"262\" rx=\"11\" ry=\"7\" fill=\"#8a5a2a\" stroke=\"#5a3a1a\" stroke-width=\"2\"></ellipse><path d=\"M36 260q6-4 12 0\" stroke=\"#d9b48a\" stroke-width=\"1.5\" fill=\"none\"></path></g>\n<g><ellipse cx=\"114\" cy=\"262\" rx=\"11\" ry=\"7\" fill=\"#8a5a2a\"></ellipse><path d=\"M114 258q0-14 6-22\" stroke=\"#4f8a2a\" stroke-width=\"3\" fill=\"none\"></path><path d=\"M120 236q8-6 12 0q-6 6-12 0z\" fill=\"#7fc24a\"></path><path d=\"M112 266q-6 4-10 10M116 266q4 6 4 12\" stroke=\"#f2ece0\" stroke-width=\"2\" fill=\"none\"></path></g>\n<g><path d=\"M190 248q0-30 18-50\" stroke=\"#3f7a22\" stroke-width=\"4\" fill=\"none\"></path><path d=\"M208 198q12-10 22-2q-10 10-22 2z\" fill=\"#6ab43e\"></path><path d=\"M196 226q-14-6-20 2q12 6 20-2z\" fill=\"#6ab43e\"></path><path d=\"M220 186l14-12\" stroke=\"#ffd23f\" stroke-width=\"2\" stroke-dasharray=\"3 3\"></path></g>\n<g><path d=\"M268 248v-58\" stroke=\"#3f7a22\" stroke-width=\"4\"></path><path d=\"M268 220q-16-8-22 2q14 6 22-2zM268 206q16-8 22 2q-14 6-22-2z\" fill=\"#6ab43e\"></path><ellipse cx=\"268\" cy=\"184\" rx=\"6\" ry=\"9\" fill=\"#9a5fc0\"></ellipse><path d=\"M262 188q6 6 12 0\" stroke=\"#3f7a22\" stroke-width=\"2.5\" fill=\"none\"></path></g>\n<g><path d=\"M340 248v-60\" stroke=\"#3f7a22\" stroke-width=\"4\"></path><path d=\"M340 222q-16-8-22 2q14 6 22-2z\" fill=\"#6ab43e\"></path><ellipse cx=\"340.0\" cy=\"169.0\" rx=\"7\" ry=\"7\" fill=\"#c77ad8\"></ellipse><ellipse cx=\"350.5\" cy=\"176.6\" rx=\"7\" ry=\"7\" fill=\"#c77ad8\"></ellipse><ellipse cx=\"346.5\" cy=\"188.9\" rx=\"7\" ry=\"7\" fill=\"#c77ad8\"></ellipse><ellipse cx=\"333.5\" cy=\"188.9\" rx=\"7\" ry=\"7\" fill=\"#c77ad8\"></ellipse><ellipse cx=\"329.5\" cy=\"176.6\" rx=\"7\" ry=\"7\" fill=\"#c77ad8\"></ellipse><circle cx=\"340\" cy=\"180\" r=\"6\" fill=\"#ffd23f\"></circle><circle cx=\"356\" cy=\"214\" r=\"7\" fill=\"#e0533d\"></circle><path d=\"M352 208l4 4\" stroke=\"#3f7a22\" stroke-width=\"2\"></path></g>\n<g transform=\"translate(327 137)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#7a2f8a\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>"], "eco": ["<rect x=\"0\" y=\"244\" width=\"390\" height=\"74\" fill=\"#a9d38f\"></rect><path d=\"M0 244q100-14 200 0t190 0\" fill=\"#bfe0a6\"></path>\n<g><ellipse cx=\"30\" cy=\"236\" rx=\"9\" ry=\"6\" fill=\"#a88f78\"></ellipse><circle cx=\"38\" cy=\"231\" r=\"4.5\" fill=\"#a88f78\"></circle><path d=\"M38 227l-1-8M40 227l2-7\" stroke=\"#a88f78\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path><ellipse cx=\"54\" cy=\"240\" rx=\"9\" ry=\"6\" fill=\"#a88f78\"></ellipse><circle cx=\"62\" cy=\"235\" r=\"4.5\" fill=\"#a88f78\"></circle><path d=\"M62 231l-1-8M64 231l2-7\" stroke=\"#a88f78\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path><ellipse cx=\"42\" cy=\"226\" rx=\"9\" ry=\"6\" fill=\"#a88f78\"></ellipse><circle cx=\"50\" cy=\"221\" r=\"4.5\" fill=\"#a88f78\"></circle><path d=\"M50 217l-1-8M52 217l2-7\" stroke=\"#a88f78\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path></g>\n<g opacity=\"0.22\"><path d=\"M96 206q6-6 12 0q6-6 12 0\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" fill=\"none\"></path><path d=\"M114 196q6-6 12 0q6-6 12 0\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" fill=\"none\"></path><path d=\"M118 216q6-6 12 0q6-6 12 0\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" fill=\"none\"></path><path d=\"M136 206q6-6 12 0q6-6 12 0\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" fill=\"none\"></path><path d=\"M104 224q6-6 12 0q6-6 12 0\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" fill=\"none\"></path></g>\n<g opacity=\"0.22\"><ellipse cx=\"200\" cy=\"232\" rx=\"16\" ry=\"8\" fill=\"#e07a3a\"></ellipse><circle cx=\"216\" cy=\"224\" r=\"7\" fill=\"#e07a3a\"></circle><path d=\"M212 218l2-8 4 6M218 218l4-7 2 7\" fill=\"#e07a3a\"></path><path d=\"M184 230q-14-6-16-16q10 4 18 10\" fill=\"#e07a3a\"></path><circle cx=\"219\" cy=\"223\" r=\"1.5\" fill=\"#1a1a1a\"></circle><ellipse cx=\"240\" cy=\"236\" rx=\"9\" ry=\"6\" fill=\"#c9b5a2\"></ellipse><circle cx=\"248\" cy=\"231\" r=\"4.5\" fill=\"#c9b5a2\"></circle><path d=\"M248 227l-1-8M250 227l2-7\" stroke=\"#c9b5a2\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path></g>\n<g opacity=\"0.22\"><path d=\"M290 244v-34\" stroke=\"#6b4a3a\" stroke-width=\"6\"></path><circle cx=\"290\" cy=\"200\" r=\"20\" fill=\"#2f8a3e\"></circle><circle cx=\"316\" cy=\"150\" r=\"12\" fill=\"#ffd23f\"></circle><path d=\"M308 160l-10 14\" stroke=\"#ffd23f\" stroke-width=\"2.5\" stroke-dasharray=\"3 3\"></path><text x=\"262\" y=\"174\" font-size=\"9\" font-weight=\"800\" fill=\"#1f5a33\">CO₂</text></g>\n<g opacity=\"0.22\"><path d=\"M336 206a22 22 0 1 1 6 30\" fill=\"none\" stroke=\"#1f5a33\" stroke-width=\"3\"></path><path d=\"M336 228l6 8 8-6\" fill=\"none\" stroke=\"#1f5a33\" stroke-width=\"3\"></path><path d=\"M348 244v-10\" stroke=\"#f2ece0\" stroke-width=\"4\"></path><path d=\"M340 236q8-12 16 0z\" fill=\"#c9503d\"></path><text x=\"358\" y=\"200\" font-size=\"9\" font-weight=\"800\" fill=\"#1f5a33\" text-anchor=\"middle\">C・N</text></g>\n<g transform=\"translate(29 185)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#e0533d\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>", "<rect x=\"0\" y=\"244\" width=\"390\" height=\"74\" fill=\"#a9d38f\"></rect><path d=\"M0 244q100-14 200 0t190 0\" fill=\"#bfe0a6\"></path>\n<g><ellipse cx=\"30\" cy=\"236\" rx=\"9\" ry=\"6\" fill=\"#a88f78\"></ellipse><circle cx=\"38\" cy=\"231\" r=\"4.5\" fill=\"#a88f78\"></circle><path d=\"M38 227l-1-8M40 227l2-7\" stroke=\"#a88f78\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path><ellipse cx=\"54\" cy=\"240\" rx=\"9\" ry=\"6\" fill=\"#a88f78\"></ellipse><circle cx=\"62\" cy=\"235\" r=\"4.5\" fill=\"#a88f78\"></circle><path d=\"M62 231l-1-8M64 231l2-7\" stroke=\"#a88f78\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path><ellipse cx=\"42\" cy=\"226\" rx=\"9\" ry=\"6\" fill=\"#a88f78\"></ellipse><circle cx=\"50\" cy=\"221\" r=\"4.5\" fill=\"#a88f78\"></circle><path d=\"M50 217l-1-8M52 217l2-7\" stroke=\"#a88f78\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path></g>\n<g><path d=\"M96 206q6-6 12 0q6-6 12 0\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" fill=\"none\"></path><path d=\"M114 196q6-6 12 0q6-6 12 0\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" fill=\"none\"></path><path d=\"M118 216q6-6 12 0q6-6 12 0\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" fill=\"none\"></path><path d=\"M136 206q6-6 12 0q6-6 12 0\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" fill=\"none\"></path><path d=\"M104 224q6-6 12 0q6-6 12 0\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" fill=\"none\"></path></g>\n<g opacity=\"0.22\"><ellipse cx=\"200\" cy=\"232\" rx=\"16\" ry=\"8\" fill=\"#e07a3a\"></ellipse><circle cx=\"216\" cy=\"224\" r=\"7\" fill=\"#e07a3a\"></circle><path d=\"M212 218l2-8 4 6M218 218l4-7 2 7\" fill=\"#e07a3a\"></path><path d=\"M184 230q-14-6-16-16q10 4 18 10\" fill=\"#e07a3a\"></path><circle cx=\"219\" cy=\"223\" r=\"1.5\" fill=\"#1a1a1a\"></circle><ellipse cx=\"240\" cy=\"236\" rx=\"9\" ry=\"6\" fill=\"#c9b5a2\"></ellipse><circle cx=\"248\" cy=\"231\" r=\"4.5\" fill=\"#c9b5a2\"></circle><path d=\"M248 227l-1-8M250 227l2-7\" stroke=\"#c9b5a2\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path></g>\n<g opacity=\"0.22\"><path d=\"M290 244v-34\" stroke=\"#6b4a3a\" stroke-width=\"6\"></path><circle cx=\"290\" cy=\"200\" r=\"20\" fill=\"#2f8a3e\"></circle><circle cx=\"316\" cy=\"150\" r=\"12\" fill=\"#ffd23f\"></circle><path d=\"M308 160l-10 14\" stroke=\"#ffd23f\" stroke-width=\"2.5\" stroke-dasharray=\"3 3\"></path><text x=\"262\" y=\"174\" font-size=\"9\" font-weight=\"800\" fill=\"#1f5a33\">CO₂</text></g>\n<g opacity=\"0.22\"><path d=\"M336 206a22 22 0 1 1 6 30\" fill=\"none\" stroke=\"#1f5a33\" stroke-width=\"3\"></path><path d=\"M336 228l6 8 8-6\" fill=\"none\" stroke=\"#1f5a33\" stroke-width=\"3\"></path><path d=\"M348 244v-10\" stroke=\"#f2ece0\" stroke-width=\"4\"></path><path d=\"M340 236q8-12 16 0z\" fill=\"#c9503d\"></path><text x=\"358\" y=\"200\" font-size=\"9\" font-weight=\"800\" fill=\"#1f5a33\" text-anchor=\"middle\">C・N</text></g>\n<g transform=\"translate(111 167)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#e0533d\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>", "<rect x=\"0\" y=\"244\" width=\"390\" height=\"74\" fill=\"#a9d38f\"></rect><path d=\"M0 244q100-14 200 0t190 0\" fill=\"#bfe0a6\"></path>\n<g><ellipse cx=\"30\" cy=\"236\" rx=\"9\" ry=\"6\" fill=\"#a88f78\"></ellipse><circle cx=\"38\" cy=\"231\" r=\"4.5\" fill=\"#a88f78\"></circle><path d=\"M38 227l-1-8M40 227l2-7\" stroke=\"#a88f78\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path><ellipse cx=\"54\" cy=\"240\" rx=\"9\" ry=\"6\" fill=\"#a88f78\"></ellipse><circle cx=\"62\" cy=\"235\" r=\"4.5\" fill=\"#a88f78\"></circle><path d=\"M62 231l-1-8M64 231l2-7\" stroke=\"#a88f78\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path><ellipse cx=\"42\" cy=\"226\" rx=\"9\" ry=\"6\" fill=\"#a88f78\"></ellipse><circle cx=\"50\" cy=\"221\" r=\"4.5\" fill=\"#a88f78\"></circle><path d=\"M50 217l-1-8M52 217l2-7\" stroke=\"#a88f78\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path></g>\n<g><path d=\"M96 206q6-6 12 0q6-6 12 0\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" fill=\"none\"></path><path d=\"M114 196q6-6 12 0q6-6 12 0\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" fill=\"none\"></path><path d=\"M118 216q6-6 12 0q6-6 12 0\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" fill=\"none\"></path><path d=\"M136 206q6-6 12 0q6-6 12 0\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" fill=\"none\"></path><path d=\"M104 224q6-6 12 0q6-6 12 0\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" fill=\"none\"></path></g>\n<g><ellipse cx=\"200\" cy=\"232\" rx=\"16\" ry=\"8\" fill=\"#e07a3a\"></ellipse><circle cx=\"216\" cy=\"224\" r=\"7\" fill=\"#e07a3a\"></circle><path d=\"M212 218l2-8 4 6M218 218l4-7 2 7\" fill=\"#e07a3a\"></path><path d=\"M184 230q-14-6-16-16q10 4 18 10\" fill=\"#e07a3a\"></path><circle cx=\"219\" cy=\"223\" r=\"1.5\" fill=\"#1a1a1a\"></circle><ellipse cx=\"240\" cy=\"236\" rx=\"9\" ry=\"6\" fill=\"#c9b5a2\"></ellipse><circle cx=\"248\" cy=\"231\" r=\"4.5\" fill=\"#c9b5a2\"></circle><path d=\"M248 227l-1-8M250 227l2-7\" stroke=\"#c9b5a2\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path></g>\n<g opacity=\"0.22\"><path d=\"M290 244v-34\" stroke=\"#6b4a3a\" stroke-width=\"6\"></path><circle cx=\"290\" cy=\"200\" r=\"20\" fill=\"#2f8a3e\"></circle><circle cx=\"316\" cy=\"150\" r=\"12\" fill=\"#ffd23f\"></circle><path d=\"M308 160l-10 14\" stroke=\"#ffd23f\" stroke-width=\"2.5\" stroke-dasharray=\"3 3\"></path><text x=\"262\" y=\"174\" font-size=\"9\" font-weight=\"800\" fill=\"#1f5a33\">CO₂</text></g>\n<g opacity=\"0.22\"><path d=\"M336 206a22 22 0 1 1 6 30\" fill=\"none\" stroke=\"#1f5a33\" stroke-width=\"3\"></path><path d=\"M336 228l6 8 8-6\" fill=\"none\" stroke=\"#1f5a33\" stroke-width=\"3\"></path><path d=\"M348 244v-10\" stroke=\"#f2ece0\" stroke-width=\"4\"></path><path d=\"M340 236q8-12 16 0z\" fill=\"#c9503d\"></path><text x=\"358\" y=\"200\" font-size=\"9\" font-weight=\"800\" fill=\"#1f5a33\" text-anchor=\"middle\">C・N</text></g>\n<g transform=\"translate(195 183)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#e0533d\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>", "<rect x=\"0\" y=\"244\" width=\"390\" height=\"74\" fill=\"#a9d38f\"></rect><path d=\"M0 244q100-14 200 0t190 0\" fill=\"#bfe0a6\"></path>\n<g><ellipse cx=\"30\" cy=\"236\" rx=\"9\" ry=\"6\" fill=\"#a88f78\"></ellipse><circle cx=\"38\" cy=\"231\" r=\"4.5\" fill=\"#a88f78\"></circle><path d=\"M38 227l-1-8M40 227l2-7\" stroke=\"#a88f78\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path><ellipse cx=\"54\" cy=\"240\" rx=\"9\" ry=\"6\" fill=\"#a88f78\"></ellipse><circle cx=\"62\" cy=\"235\" r=\"4.5\" fill=\"#a88f78\"></circle><path d=\"M62 231l-1-8M64 231l2-7\" stroke=\"#a88f78\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path><ellipse cx=\"42\" cy=\"226\" rx=\"9\" ry=\"6\" fill=\"#a88f78\"></ellipse><circle cx=\"50\" cy=\"221\" r=\"4.5\" fill=\"#a88f78\"></circle><path d=\"M50 217l-1-8M52 217l2-7\" stroke=\"#a88f78\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path></g>\n<g><path d=\"M96 206q6-6 12 0q6-6 12 0\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" fill=\"none\"></path><path d=\"M114 196q6-6 12 0q6-6 12 0\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" fill=\"none\"></path><path d=\"M118 216q6-6 12 0q6-6 12 0\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" fill=\"none\"></path><path d=\"M136 206q6-6 12 0q6-6 12 0\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" fill=\"none\"></path><path d=\"M104 224q6-6 12 0q6-6 12 0\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" fill=\"none\"></path></g>\n<g><ellipse cx=\"200\" cy=\"232\" rx=\"16\" ry=\"8\" fill=\"#e07a3a\"></ellipse><circle cx=\"216\" cy=\"224\" r=\"7\" fill=\"#e07a3a\"></circle><path d=\"M212 218l2-8 4 6M218 218l4-7 2 7\" fill=\"#e07a3a\"></path><path d=\"M184 230q-14-6-16-16q10 4 18 10\" fill=\"#e07a3a\"></path><circle cx=\"219\" cy=\"223\" r=\"1.5\" fill=\"#1a1a1a\"></circle><ellipse cx=\"240\" cy=\"236\" rx=\"9\" ry=\"6\" fill=\"#c9b5a2\"></ellipse><circle cx=\"248\" cy=\"231\" r=\"4.5\" fill=\"#c9b5a2\"></circle><path d=\"M248 227l-1-8M250 227l2-7\" stroke=\"#c9b5a2\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path></g>\n<g><path d=\"M290 244v-34\" stroke=\"#6b4a3a\" stroke-width=\"6\"></path><circle cx=\"290\" cy=\"200\" r=\"20\" fill=\"#2f8a3e\"></circle><circle cx=\"316\" cy=\"150\" r=\"12\" fill=\"#ffd23f\"></circle><path d=\"M308 160l-10 14\" stroke=\"#ffd23f\" stroke-width=\"2.5\" stroke-dasharray=\"3 3\"></path><text x=\"262\" y=\"174\" font-size=\"9\" font-weight=\"800\" fill=\"#1f5a33\">CO₂</text></g>\n<g opacity=\"0.22\"><path d=\"M336 206a22 22 0 1 1 6 30\" fill=\"none\" stroke=\"#1f5a33\" stroke-width=\"3\"></path><path d=\"M336 228l6 8 8-6\" fill=\"none\" stroke=\"#1f5a33\" stroke-width=\"3\"></path><path d=\"M348 244v-10\" stroke=\"#f2ece0\" stroke-width=\"4\"></path><path d=\"M340 236q8-12 16 0z\" fill=\"#c9503d\"></path><text x=\"358\" y=\"200\" font-size=\"9\" font-weight=\"800\" fill=\"#1f5a33\" text-anchor=\"middle\">C・N</text></g>\n<g transform=\"translate(277 151)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#e0533d\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>", "<rect x=\"0\" y=\"244\" width=\"390\" height=\"74\" fill=\"#a9d38f\"></rect><path d=\"M0 244q100-14 200 0t190 0\" fill=\"#bfe0a6\"></path>\n<g><ellipse cx=\"30\" cy=\"236\" rx=\"9\" ry=\"6\" fill=\"#a88f78\"></ellipse><circle cx=\"38\" cy=\"231\" r=\"4.5\" fill=\"#a88f78\"></circle><path d=\"M38 227l-1-8M40 227l2-7\" stroke=\"#a88f78\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path><ellipse cx=\"54\" cy=\"240\" rx=\"9\" ry=\"6\" fill=\"#a88f78\"></ellipse><circle cx=\"62\" cy=\"235\" r=\"4.5\" fill=\"#a88f78\"></circle><path d=\"M62 231l-1-8M64 231l2-7\" stroke=\"#a88f78\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path><ellipse cx=\"42\" cy=\"226\" rx=\"9\" ry=\"6\" fill=\"#a88f78\"></ellipse><circle cx=\"50\" cy=\"221\" r=\"4.5\" fill=\"#a88f78\"></circle><path d=\"M50 217l-1-8M52 217l2-7\" stroke=\"#a88f78\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path></g>\n<g><path d=\"M96 206q6-6 12 0q6-6 12 0\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" fill=\"none\"></path><path d=\"M114 196q6-6 12 0q6-6 12 0\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" fill=\"none\"></path><path d=\"M118 216q6-6 12 0q6-6 12 0\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" fill=\"none\"></path><path d=\"M136 206q6-6 12 0q6-6 12 0\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" fill=\"none\"></path><path d=\"M104 224q6-6 12 0q6-6 12 0\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" fill=\"none\"></path></g>\n<g><ellipse cx=\"200\" cy=\"232\" rx=\"16\" ry=\"8\" fill=\"#e07a3a\"></ellipse><circle cx=\"216\" cy=\"224\" r=\"7\" fill=\"#e07a3a\"></circle><path d=\"M212 218l2-8 4 6M218 218l4-7 2 7\" fill=\"#e07a3a\"></path><path d=\"M184 230q-14-6-16-16q10 4 18 10\" fill=\"#e07a3a\"></path><circle cx=\"219\" cy=\"223\" r=\"1.5\" fill=\"#1a1a1a\"></circle><ellipse cx=\"240\" cy=\"236\" rx=\"9\" ry=\"6\" fill=\"#c9b5a2\"></ellipse><circle cx=\"248\" cy=\"231\" r=\"4.5\" fill=\"#c9b5a2\"></circle><path d=\"M248 227l-1-8M250 227l2-7\" stroke=\"#c9b5a2\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path></g>\n<g><path d=\"M290 244v-34\" stroke=\"#6b4a3a\" stroke-width=\"6\"></path><circle cx=\"290\" cy=\"200\" r=\"20\" fill=\"#2f8a3e\"></circle><circle cx=\"316\" cy=\"150\" r=\"12\" fill=\"#ffd23f\"></circle><path d=\"M308 160l-10 14\" stroke=\"#ffd23f\" stroke-width=\"2.5\" stroke-dasharray=\"3 3\"></path><text x=\"262\" y=\"174\" font-size=\"9\" font-weight=\"800\" fill=\"#1f5a33\">CO₂</text></g>\n<g><path d=\"M336 206a22 22 0 1 1 6 30\" fill=\"none\" stroke=\"#1f5a33\" stroke-width=\"3\"></path><path d=\"M336 228l6 8 8-6\" fill=\"none\" stroke=\"#1f5a33\" stroke-width=\"3\"></path><path d=\"M348 244v-10\" stroke=\"#f2ece0\" stroke-width=\"4\"></path><path d=\"M340 236q8-12 16 0z\" fill=\"#c9503d\"></path><text x=\"358\" y=\"200\" font-size=\"9\" font-weight=\"800\" fill=\"#1f5a33\" text-anchor=\"middle\">C・N</text></g>\n<g transform=\"translate(345 163)\"><path d=\"M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z\" fill=\"#e0533d\"></path><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffffff\"></circle></g>"]};
+const SCENES = Object.fromEntries(THEME_IDS.map(k => [k, s => SCENE_PRE[k][s]]));
+const sceneSvg = (key, s) => `<svg class="sc" viewBox="0 0 390 318" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${SCENES[key](s)}</svg>`;
+function progSvg(key, i, n){
+  const r = n ? i / n : 0, W = (a, b) => `<svg viewBox="0 0 320 44" role="img" aria-label="${a}">${b}</svg>`;
+  if(key === 'evo'){
+    const lb = ['生命誕生','原核生物','真核生物','多細胞','人類'], x1 = 10 + 300 * r;
+    return W('系統樹の進み具合', `<path d="M10 16H310" stroke="var(--mute)" stroke-width="4"/><path d="M10 16H${x1.toFixed(0)}" stroke="#b0701a" stroke-width="4"/>` + lb.map((t, j) => { const x = 10 + j * 75; return `<circle cx="${x}" cy="16" r="7" fill="${x <= x1 ? '#b0701a' : 'var(--card)'}" stroke="#b0701a" stroke-width="2"/><text x="${x}" y="40" font-size="9" fill="var(--sub)" text-anchor="${j === 0 ? 'start' : j === 4 ? 'end' : 'middle'}">${t}</text>`; }).join(''));
+  }
+  if(key === 'mol'){
+    const k = Math.round(r * 20), col = ['#e0533d','#ffb547','#46a85a','#2f6ac4','#9b6ad0'], P = j => [(10 + j * 15.8).toFixed(1), 22 + (j % 2 ? 8 : -8)];
+    return W('ポリペプチドの進み具合', `<path d="M${Array.from({length: 20}, (_, j) => P(j).join(' ')).join(' L')}" stroke="var(--mute)" stroke-width="2" fill="none"/>` + Array.from({length: 20}, (_, j) => `<circle cx="${P(j)[0]}" cy="${P(j)[1]}" r="6" fill="${j < k ? col[j % 5] : 'var(--card)'}" stroke="${col[j % 5]}" stroke-width="1.5"/>`).join(''));
+  }
+  if(key === 'dev'){
+    const cod = 'AUG GCU UAC GGA CCU AAG UUC GAU CGC UAA'.split(' '), k = Math.round(r * 10);
+    return W('翻訳の進み具合', cod.map((c, j) => `<rect x="${(2 + j * 31.6).toFixed(1)}" y="18" width="29" height="16" rx="3" fill="${j < k ? '#c0405e' : 'var(--card)'}" stroke="#e7b6c2"/><text x="${(16.5 + j * 31.6).toFixed(1)}" y="30" font-size="9" font-weight="700" fill="${j < k ? '#fff' : '#b07a88'}" text-anchor="middle">${c}</text>`).join('') + `<ellipse cx="${(2 + Math.min(k, 9) * 31.6 + 15.5).toFixed(0)}" cy="14" rx="18" ry="10" fill="#7a2440" opacity="0.85"/>`);
+  }
+  if(key === 'resp'){
+    const pts = [];
+    for(let x = 0; x <= 320; x += 2){ const ph = x % 64; let y = 30; if(ph >= 26 && ph <= 44) y = ph <= 35 ? 30 - 26 * Math.sin((ph - 26) / 9 * Math.PI / 2) : 4 + 30 * ((ph - 35) / 9); pts.push([x, Math.min(34, y)]); }
+    const cut = 320 * r, d = f => 'M' + pts.filter(f).map(p => p[0] + ' ' + p[1].toFixed(1)).join(' L');
+    return W('活動電位の進み具合', `<path d="${d(p => p[0] >= cut - 2)}" fill="none" stroke="var(--mute)" stroke-width="2"/>${cut >= 2 ? `<path d="${d(p => p[0] <= cut)}" fill="none" stroke="#7350c4" stroke-width="2.2"/>` : ''}<text x="318" y="42" font-size="9" fill="var(--sub)" text-anchor="end">活動電位</text>`);
+  }
+  if(key === 'plant'){
+    const k = Math.round(r * 10), hs = [0,4,8,12,16,20,24,27,30,30];
+    let o = '';
+    for(let j = 0; j < 10; j++){
+      const x = 16 + j * 31, h = hs[j], on = j < k, off = 'var(--mute)';
+      o += `<path d="M${x - 10} 38H${x + 10}" stroke="#d9b48a" stroke-width="3"/>`;
+      if(j === 0) o += `<ellipse cx="${x}" cy="35" rx="5" ry="3" fill="${on ? '#8a5a2a' : off}"/>`;
+      else o += `<path d="M${x} 37v-${h}" stroke="${on ? '#3f7a22' : off}" stroke-width="2.5"/><path d="M${x} ${(37 - h * 0.6).toFixed(0)}q6-5 9 0q-5 4-9 0z" fill="${on ? '#6ab43e' : off}"/>`;
+      if(j >= 8) o += `<circle cx="${x}" cy="${37 - h}" r="5" fill="${on ? '#c77ad8' : off}"/><circle cx="${x}" cy="${37 - h}" r="2" fill="${on ? '#ffd23f' : 'var(--card)'}"/>`;
+    }
+    return W('植物の成長の進み具合', o);
+  }
+  const f = x => 36 - 30 / (1 + Math.exp(-(x - 150) / 28)), cut = 10 + 300 * r, seg = (a, b) => { const p = []; for(let x = a; x <= b; x += 4) p.push(x + ' ' + f(x).toFixed(1)); return 'M' + p.join(' L'); };
+  return W('個体群の成長曲線の進み具合', `<path d="M10 6H310" stroke="#2f8a4e" stroke-width="1" stroke-dasharray="4 4"/><text x="310" y="16" font-size="9" fill="var(--sub)" text-anchor="end">環境収容力</text><path d="${seg(Math.floor(cut / 4) * 4 - 2 < 10 ? 10 : Math.floor(cut / 4) * 4 - 2, 310)}" fill="none" stroke="var(--mute)" stroke-width="2.5"/>${cut > 14 ? `<path d="${seg(10, cut)}" fill="none" stroke="#2f8a4e" stroke-width="2.5"/>` : ''}`);
+}
+const PROG_NOTE = {evo:'系統樹の枝が、生命の誕生から人類までのびていく', mol:'アミノ酸が1つずつつながり、ポリペプチドができていく', dev:'リボソームがmRNAの上を進み、コドンが1つずつ読まれる', resp:'活動電位の波形が右へのびていく', plant:'種子が発芽し、芽生えがのびて、最後に花が咲く', eco:'個体群の成長曲線（S字）が環境収容力に近づいていく'};
+const OK_ICON = {
+  evo:`<svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 34V18M20 18L8 6M20 18l12-12M20 24l-8-6" stroke="#b0701a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="8" cy="6" r="4" fill="#b0701a"/><circle cx="32" cy="6" r="4" fill="#b0701a"/></svg>`,
+  mol:`<svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 4a14 14 0 1 0 0 28l-8-14z" fill="#2f6ac4"/><rect x="20" y="12" width="10" height="10" rx="2" fill="#ffb547"/></svg>`,
+  dev:`<svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><ellipse cx="16" cy="18" rx="11" ry="8" fill="#5a4a3a"/><path d="M26 18q10-6 14 2q-7 0-14 1z" fill="#5a4a3a"/><circle cx="12" cy="16" r="2" fill="#fff"/></svg>`,
+  resp:`<svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M2 26h12l4-20 4 26 4-6h12" stroke="#7350c4" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>`,
+  plant:`<svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 34V16" stroke="#3f7a22" stroke-width="3"/>${[0,1,2,3,4].map(a => `<circle cx="${(20 + 7 * Math.cos(a / 5 * 6.283 - 1.57)).toFixed(1)}" cy="${(12 + 7 * Math.sin(a / 5 * 6.283 - 1.57)).toFixed(1)}" r="5" fill="#c77ad8"/>`).join('')}<circle cx="20" cy="12" r="4" fill="#ffd23f"/></svg>`,
+  eco:`<svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M30 10a13 13 0 1 0 3 16" fill="none" stroke="#2f8a4e" stroke-width="3"/><path d="M28 4l3 7-7 1" fill="none" stroke="#2f8a4e" stroke-width="3"/></svg>`
+};
+APP.sampleJSON = `{
+  "format": "yontaku/1",
+  "id": "seibutsu-koso",
+  "title": "生物 酵素ドリル",
+  "subject": "生物",
+  "description": "酵素のはたらきを確認",
+  "theme": "mol",
+  "shuffle": true,
+  "questions": [
+    {
+      "id": "m01",
+      "category": "酵素",
+      "question": "酵素が作用する相手の物質を何という？",
+      "choices": ["基質", "補酵素", "生成物", "阻害剤"],
+      "answer": 1,
+      "explanation": "酵素は活性部位で基質と結合し、酵素-基質複合体をつくる。"
+    }
+  ]
+}`;
+APP.sampleCSV = `#タイトル: 生物 酵素ドリル
+#教科: 生物
+#テーマ: mol
+カテゴリ,問題,選択肢1,選択肢2,選択肢3,選択肢4,正解,解説
+酵素,酵素が作用する相手の物質を何という？,基質,補酵素,生成物,阻害剤,1,酵素は活性部位で基質と結合する。
+酵素,酵素の活性部位に基質と似た物質が結合して反応を妨げる阻害を何という？,非競争的阻害,競争的阻害,フィードバック調節,アロステリック効果,2,基質と活性部位を奪い合うので競争的阻害という。`;
+
+const KEY = APP.key;
+const RT = [
+  {k:'again', l:'もう一度', h:'わからなかった'},
+  {k:'hard',  l:'難しい',   h:'迷った'},
+  {k:'good',  l:'正解',     h:'わかった'},
+  {k:'easy',  l:'簡単',     h:'楽勝'}
+];
+const RL = {again:'もう一度', hard:'難しい', good:'正解', easy:'簡単'};
+const KEYS = 'ABCDEF';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = s => document.querySelector(s);
+const view = $('#view');
+
+const blank = () => ({v:1, packs:{}, stats:{}, sessions:[], best:{}, profile:{}, removedSample:false, updated:0});
+let DB = blank();
+let tab = 'home';
+let Q = null;        // 出題中のセッション
+let LAST = null;     // 直前の結果
+let setup = null;    // 出題設定
+let addMsg = '';     // 問題集追加の結果表示
+let subPid = null;   // 提出カードの問題集
+let chk = {msg:'', rows:[]}; // 先生用の確認結果
+
+/* ---------- 保存（端末内 + 可能ならアカウントに同期） ---------- */
+function loadLocal(){
+  try{ const t = localStorage.getItem(KEY); if(t){ const d = JSON.parse(t); if(d && d.packs) return d; } }catch(e){}
+  return null;
+}
+function save(){
+  DB.updated = Date.now();
+  try{ localStorage.setItem(KEY, JSON.stringify(DB)); }catch(e){}
+  sync.push();
+}
+const sync = {
+  db:null, col:null, ready:false, t:0, busy:false, again:false, dirty:new Set(), removed:new Set(),
+  async init(){
+    try{
+      const c = window.claude; if(!c || !c.use) return;
+      const db = await c.use('db'); if(!db) return;
+      const user = await c.use('user'); if(!user) return;
+      const id = await user.id(); if(!id) return;
+      const col = 'data/users/' + id;
+      const ss = await db.doc(col + '/state').get();
+      if(!ss.exists && ss.metadata && ss.metadata.fromCache) return;
+      this.db = db; this.col = col;
+      if(ss.exists){
+        const r = ss.data();
+        if((r.updated || 0) > (DB.updated || 0)){
+          const st = JSON.parse(r.json);
+          const packs = {};
+          for(const pid of (st.packIds || [])){
+            const ps = await db.doc(col + '/pk_' + pid).get();
+            if(ps.exists){ try{ packs[pid] = JSON.parse(ps.data().json); }catch(e){} }
+          }
+          delete st.packIds;
+          DB = Object.assign(blank(), st, {packs}); migrateLv();
+          try{ localStorage.setItem(KEY, JSON.stringify(DB)); }catch(e){}
+          this.ready = true;
+          if(tab !== 'quiz') render();
+          toast('学習記録を読み込みました');
+          return;
+        }
+      }
+      this.ready = true;
+      Object.keys(DB.packs).forEach(p => this.dirty.add(p));
+      this.push();
+    }catch(e){}
+  },
+  push(){ if(!this.ready) return; clearTimeout(this.t); this.t = setTimeout(() => this.flush(), 1200); },
+  async flush(){
+    if(this.busy){ this.again = true; return; }
+    this.busy = true;
+    try{
+      const {db, col} = this;
+      for(const p of [...this.dirty]){ this.dirty.delete(p); if(DB.packs[p]) await db.doc(col + '/pk_' + p).set({json:JSON.stringify(DB.packs[p]), updated:Date.now()}); }
+      for(const p of [...this.removed]){ this.removed.delete(p); await db.doc(col + '/pk_' + p).delete(); }
+      const rest = Object.assign({}, DB); delete rest.packs; rest.packIds = Object.keys(DB.packs);
+      await db.doc(col + '/state').set({json:JSON.stringify(rest), updated:DB.updated});
+    }catch(e){}
+    this.busy = false;
+    if(this.again){ this.again = false; this.push(); }
+  }
+};
+
+/* ---------- 問題集の読み込み ---------- */
+function hash(s){ let h = 5381; for(const c of s) h = ((h << 5) + h + c.codePointAt(0)) >>> 0; return h.toString(36); }
+function safeId(s){ const c = String(s).toLowerCase().replace(/[^a-z0-9_-]/g, ''); return c.length >= 3 ? c.slice(0, 48) : 'p' + hash(String(s)); }
+const z2h = s => String(s ?? '').replace(/[０-９Ａ-Ｚａ-ｚ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).trim();
+
+function normalizePack(obj, fname){
+  if(!obj || typeof obj !== 'object') throw ['データの形が読み取れません。'];
+  const qs = Array.isArray(obj.questions) ? obj.questions : null;
+  if(!qs || !qs.length) throw ['「questions」（問題のリスト）が見つかりません。'];
+  const title = String(obj.title || fname || '名前のない問題集').trim();
+  const id = safeId(obj.id || title);
+  const errs = [], ids = new Set(), out = [];
+  qs.forEach((q, i) => {
+    const n = i + 1;
+    if(!q || typeof q !== 'object'){ errs.push(`${n}問目：形式が正しくありません`); return; }
+    const text = String(q.question ?? '').trim();
+    const ch = Array.isArray(q.choices) ? q.choices.map(c => String(c ?? '').trim()) : [];
+    let ans = q.answer;
+    if(typeof ans === 'string'){ const a = z2h(ans).toUpperCase(); ans = /^[A-F]$/.test(a) ? KEYS.indexOf(a) + 1 : Number(a); }
+    if(!text) errs.push(`${n}問目：問題文（question）が空です`);
+    if(ch.length < 2 || ch.length > 6 || ch.some(c => !c)) errs.push(`${n}問目：選択肢（choices）は空欄なしで4つ入れてください`);
+    if(!Number.isInteger(ans) || ans < 1 || ans > ch.length) errs.push(`${n}問目：正解（answer）は 1〜${ch.length || 4} の番号にしてください`);
+    const qid = String(q.id || ('q' + String(n).padStart(3, '0')));
+    if(ids.has(qid)) errs.push(`${n}問目：id「${qid}」がほかの問題と重複しています`);
+    ids.add(qid);
+    out.push({id:qid, category:String(q.category || 'その他').trim(), question:text, choices:ch, answer:ans, explanation:String(q.explanation || '').trim()});
+  });
+  if(errs.length) throw errs;
+  const tc = Number(z2h((obj.test && obj.test.count) ?? obj.testCount ?? meta_tc(obj)));
+  const test = {count: Number.isInteger(tc) && tc > 0 ? Math.min(tc, out.length) : Math.min(20, out.length)};
+  return {format:'yontaku/1', id, title, test, theme:normTheme(obj.theme), passRate:normRate(obj.passRate ?? obj['提出ライン']), subject:String(obj.subject || ''), description:String(obj.description || ''), author:String(obj.author || ''), shuffle:obj.shuffle !== false, questions:out, installedAt:Date.now()};
+}
+
+function splitRows(t, d){
+  const rows = []; let row = [], f = '', q = false;
+  for(let i = 0; i < t.length; i++){
+    const c = t[i];
+    if(q){ if(c === '"'){ if(t[i+1] === '"'){ f += '"'; i++; } else q = false; } else f += c; }
+    else if(c === '"' && f === '') q = true;
+    else if(c === d){ row.push(f); f = ''; }
+    else if(c === '\n'){ row.push(f); rows.push(row); row = []; f = ''; }
+    else if(c !== '\r') f += c;
+  }
+  if(f !== '' || row.length){ row.push(f); rows.push(row); }
+  return rows;
+}
+function normRate(v){ const n = Number(z2h(v ?? '').replace(/[%％]/g, '')); return Number.isFinite(n) && n >= 0 && n <= 100 && String(v ?? '').trim() !== '' ? n : 60; }
+const passRateOf = p => (p && Number.isFinite(p.passRate)) ? p.passRate : 60;
+const passLine = (p, total) => Math.ceil((total ?? p.questions.length) * passRateOf(p) / 100 - 1e-9);
+const passed = (p, b) => !!(p && b && b.score >= passLine(p, b.total));
+const meta_tc = o => o.testcount || o['テスト問題数'] || '';
+function csvToPack(text, fname){
+  const meta = {};
+  const body = text.split(/\r?\n/).filter(l => {
+    const m = l.match(/^\s*#\s*(title|タイトル|id|subject|教科|description|説明|author|作成者|testcount|テスト問題数|theme|テーマ|passrate|提出ライン)\s*[:：]\s*(.*?)[,\t]*$/i);
+    if(m){ const k = {'タイトル':'title','教科':'subject','説明':'description','作成者':'author','テスト問題数':'testcount','テーマ':'theme','提出ライン':'passRate','passrate':'passRate'}[m[1]] || m[1].toLowerCase(); meta[k] = m[2].trim(); return false; }
+    return !/^\s*#/.test(l);
+  }).join('\n');
+  const first = body.split('\n').find(l => l.trim()) || '';
+  const d = (first.split('\t').length > first.split(',').length) ? '\t' : ',';
+  let rows = splitRows(body, d).filter(r => r.some(c => c.trim()));
+  if(rows.length && /カテゴリ|分野|category|問題/i.test(rows[0][0] + rows[0][1]) && !/^\d$/.test(z2h(rows[0][6]))) rows = rows.slice(1);
+  const questions = rows.map(r => {
+    const c = r.map(x => (x ?? '').trim());
+    return {category:c[0], question:c[1], choices:c.slice(2, 6), answer:c[6], explanation:c[7] || ''};
+  });
+  return normalizePack({...meta, questions}, fname);
+}
+function parseText(text, fname){
+  const t = String(text || '').replace(/^\uFEFF/, '').trim();
+  if(!t) throw ['中身が空です。'];
+  if(t[0] === '{' || t[0] === '['){
+    let o;
+    try{ o = JSON.parse(t); }
+    catch(e){ throw ['JSONの書き方にまちがいがあります（カンマ・かっこ・" の閉じ忘れなど）。', String(e.message)]; }
+    if(Array.isArray(o)) o = {questions:o};
+    return normalizePack(o, fname);
+  }
+  return csvToPack(t, fname);
+}
+function install(pack){
+  const existed = !!DB.packs[pack.id];
+  DB.packs[pack.id] = pack;
+  DB.cur = pack.id;
+  sync.dirty.add(pack.id);
+  save();
+  return existed;
+}
+
+/* ---------- 学習状況 ---------- */
+const stOf = (pid, qid) => (DB.stats[pid] || {})[qid];
+function status(pid, q){
+  const s = stOf(pid, q.id);
+  if(!s) return 'new';
+  return (s.lc && (s.lr === 'good' || s.lr === 'easy')) ? 'ok' : 'weak';
+}
+function packCounts(pid, list){
+  const p = DB.packs[pid]; const qs = list || p.questions;
+  const c = {ok:0, weak:0, new:0};
+  qs.forEach(q => c[status(pid, q)]++);
+  return c;
+}
+function seg3(c, total){
+  const w = k => total ? (c[k] / total * 100) : 0;
+  return `<div class="seg3" role="img" aria-label="習得${c.ok}問・要復習${c.weak}問・未学習${c.new}問"><i style="width:${w('ok')}%;background:var(--good)"></i><i style="width:${w('weak')}%;background:var(--hard)"></i></div>`;
+}
+function rbar(cnt, cls){
+  const tot = RT.reduce((a, r) => a + (cnt[r.k] || 0), 0);
+  return `<div class="${cls || 'rbar'}">${RT.map(r => cnt[r.k] ? `<i style="width:${cnt[r.k] / tot * 100}%;background:var(--${r.k})" title="${r.l} ${cnt[r.k]}"></i>` : '').join('')}</div>`;
+}
+const testN = p => p.questions.length;
+const bestOf = pid => { const b = DB.best && DB.best[pid], p = DB.packs[pid]; return b && p && b.total === p.questions.length ? b : null; };
+const everOk = p => p.questions.filter(q => { const s = stOf(p.id, q.id); return s && s.c > 0; }).length;
+const B32 = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const nrm = s => z2h(s).replace(/\s+/g, '').toLowerCase();
+function vcode(pid, cls, no, score, total){
+  const s = [pid, nrm(cls), nrm(no), Number(score), Number(total), 'yontaku-submit-1'].join('|');
+  let a = 2166136261, b = 5381;
+  for(const ch of s){ const c = ch.codePointAt(0); a = Math.imul(a ^ c, 16777619) >>> 0; b = (Math.imul(b, 33) + c) >>> 0; }
+  let o = '';
+  for(let i = 0; i < 4; i++){ o += B32[a & 31]; a >>>= 5; }
+  for(let i = 0; i < 4; i++){ o += B32[b & 31]; b >>>= 5; }
+  return o.slice(0, 4) + '-' + o.slice(4);
+}
+const fmtFull = t => { const d = new Date(t); return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`; };
+const shuffle = a => { for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmtDate = t => { const d = new Date(t); return `${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`; };
+
+/* ---------- 章ごとのテーマ ---------- */
+const themeOf = p => THEMES[(p && THEME_IDS.includes(p.theme)) ? p.theme : THEME_IDS[0]];
+const themeKey = p => (p && THEME_IDS.includes(p.theme)) ? p.theme : THEME_IDS[0];
+let curTheme = null;
+function isDark(){
+  const a = document.documentElement.getAttribute('data-theme');
+  if(a === 'dark') return true; if(a === 'light') return false;
+  try{ return matchMedia('(prefers-color-scheme: dark)').matches; }catch(e){ return false; }
+}
+function applyTheme(key){
+  curTheme = key;
+  const t = THEMES[key], st = document.documentElement.style;
+  ['deep','leaf','soft','scene','bg','mute','line','sub','sink'].forEach(k => st.removeProperty('--' + k));
+  if(isDark()){ Object.entries(t.dark).forEach(([k, v]) => st.setProperty('--' + k, v)); st.setProperty('--sink', t.dark.sink || '#eef4f0'); }
+  else { Object.entries(t.light).forEach(([k, v]) => st.setProperty('--' + k, v)); st.setProperty('--sink', t.light.sink || t.light.deep); }
+  const m = document.querySelector('meta[name=theme-color]'); if(m) m.setAttribute('content', t.light.deep);
+}
+try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => curTheme && applyTheme(curTheme)); }catch(e){}
+try{ new MutationObserver(() => curTheme && applyTheme(curTheme)).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']}); }catch(e){}
+
+/* 成長ポイント：1問につき最大3pt。「正解」「簡単」で正解すると+1pt、同じ問題は1日1ptまで */
+const LV_MAX = 3;
+const todayStr = (t) => { const d = t ? new Date(t) : new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const thr = (k, max) => Math.ceil(k / 4 * max);
+function stageOf(p){
+  const n = p.questions.length, S = DB.stats[p.id] || {}, max = n * LV_MAX;
+  const pts = p.questions.reduce((a, q) => a + Math.min(LV_MAX, (S[q.id] && S[q.id].lv) || 0), 0);
+  const r = max ? pts / max : 0;
+  const s = r >= 1 ? 4 : Math.min(3, Math.floor(r * 4));
+  const need = s >= 4 ? 0 : thr(s + 1, max) - pts;
+  const within = s >= 4 ? 1 : (pts - thr(s, max)) / Math.max(1, thr(s + 1, max) - thr(s, max));
+  return {s, pts, max, n, need, within, ok:packCounts(p.id).ok};
+}
+function migrateLv(){
+  Object.values(DB.stats || {}).forEach(S => Object.values(S).forEach(s => {
+    if(s.lv == null){ s.lv = (s.lc && (s.lr === 'good' || s.lr === 'easy')) ? 1 : 0; if(s.lv) s.lvDay = todayStr(s.t); }
+  }));
+}
+
+const PIN = (x, y, c) => `<g transform="translate(${x - 13} ${y - 13})"><path d="M0 13a13 13 0 1 1 26 0c0 10-13 22-13 22S0 23 0 13z" fill="${c || '#e0533d'}"/><circle cx="13" cy="13" r="5" fill="#fff"/></g>`;
+const op = on => on ? '' : ' opacity="0.22"';
+const arc = (cx, cy, r, a0, a1) => { const p = a => [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)]; const [x0, y0] = p(a0), [x1, y1] = p(a1); return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
+
+/* ---------- 画面 ---------- */
+const CELL_UNUSED = `<svg class="cell" viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="110" cy="96" rx="82" ry="70" fill="#1d7a4a" stroke="#46c486" stroke-width="5"/><circle cx="96" cy="88" r="26" fill="#0f4a2c" stroke="#9ee6bd" stroke-width="3"/><circle cx="100" cy="84" r="8" fill="#ffd23f"/><rect x="132" y="104" width="38" height="18" rx="9" fill="#ffd23f" transform="rotate(-20 151 113)"/><path d="M137 112q5-6 10 0t10 0t9 0" stroke="#0f4a2c" stroke-width="2.5" fill="none" transform="rotate(-20 151 113)"/><ellipse cx="72" cy="132" rx="16" ry="9" fill="#46c486"/><circle cx="150" cy="70" r="5" fill="#9ee6bd"/><circle cx="62" cy="62" r="4" fill="#9ee6bd"/><circle cx="128" cy="140" r="4" fill="#9ee6bd"/></svg>`;
+
+function curPack(){
+  const packs = Object.values(DB.packs);
+  return DB.packs[DB.cur] || packs.slice().sort((a, b) => (b.installedAt || 0) - (a.installedAt || 0))[0] || null;
+}
+function viewHome(){
+  const packs = Object.values(DB.packs), cur = curPack();
+  if(!cur) return `<div class="band"><h1>よんたく</h1><p>4択でサクッと一問一答</p></div><div class="sec"><div class="card" style="text-align:center;padding:28px 18px">
+    <h3 style="font-size:19px;font-weight:800">まだ問題集がありません</h3>
+    <p class="muted" style="margin:8px 0 18px">先生から配られた問題集ファイル（.json）を追加すると、ここから始められます。</p>
+    <button class="btn full" data-tab="packs">問題集を追加する</button></div></div>`;
+  const key = themeKey(cur), T = THEMES[key], st = stageOf(cur), b = bestOf(cur.id), n = cur.questions.length;
+  const lab = T.stages[st.s], fs = lab.length >= 6 ? 22 : lab.length >= 4 ? 30 : 38;
+  const cols = T.stages.map(x => Math.max(2, x.length) + 'fr').join(' ');
+  const cats = [...new Set(cur.questions.map(q => q.category))];
+  const others = packs.filter(p => p.id !== cur.id);
+  return `<div class="hero">${sceneSvg(key, st.s)}
+    <div class="top"><b>よんたく</b><span class="chap">${esc(T.chap)}</span></div>
+    <div class="now"><span>${esc(T.label)}</span><strong style="font-size:${fs}px">${esc(lab)}</strong><small>${st.s >= 4 ? esc(T.done) : `あと${st.need}ポイントで<br><b>${esc(T.stages[st.s + 1])}</b> ${esc(T.verb)}`}</small></div>
+    <div class="track" style="grid-template-columns:${cols}" role="img" aria-label="段階 ${st.s + 1} / 5：${esc(lab)}">${T.stages.map((x, i) => `<span style="${i === st.s ? `background:${T.light.leaf};color:#fff` : i < st.s ? `color:${T.light.leaf}` : ''}">${esc(x)}${i < st.s && x.length <= 4 ? ' ✓' : ''}</span>`).join('')}</div>
+  </div>
+  <div class="sec">
+    <div class="hs3"><div><b>${st.pts}<small>/${st.max}</small></b><span>成長ポイント</span></div><div><b style="color:var(--easy)">${b ? b.score : '−'}<small>/${n}</small></b><span>最高得点 ${passed(cur, b) ? '・提出OK' : `・提出${passLine(cur)}問〜`}</span></div><div><b>${b ? b.tries : 0}<small>回</small></b><span>挑戦</span></div></div>
+    <div class="card"><p class="muted" style="margin:0">${esc(cur.subject || '問題集')}</p><h3 style="font-size:19px;font-weight:800">${esc(cur.title)}</h3>
+      ${cats.map(c => { const list = cur.questions.filter(q => q.category === c), k = packCounts(cur.id, list).ok; return `<div class="ub"><span class="nm">${esc(c)}</span><span class="br"><i style="width:${k / list.length * 100}%"></i></span><span class="ct">${k}/${list.length}</span></div>`; }).join('')}
+      <button class="btn full" style="margin-top:10px" data-act="testStart" data-id="${esc(cur.id)}">はじめる（全${n}問）</button>
+      <p class="muted" style="margin:8px 0 0;text-align:center">何回でも挑戦OK。最後まで解いた回の最高得点が記録されます</p>
+      <p class="muted" style="margin:4px 0 0;text-align:center;font-size:12px">正解して「正解」「簡単」を選ぶと成長 +1（同じ問題は1日1回まで・1問3ポイントで満タン）</p></div>
+    ${others.length ? `<h2>ほかの問題集</h2>${others.map(p => { const T2 = themeOf(p), b2 = bestOf(p.id); return `<div class="card oth"><span class="dot" style="background:${T2.light.leaf}"></span><div style="flex:1"><p class="muted" style="margin:0;font-size:12px">${esc(T2.chap)}</p><b>${esc(p.title)}</b><p class="muted" style="margin:0">${p.questions.length}問 ・ 最高 ${b2 ? b2.score + '/' + p.questions.length : '−'}</p></div><button class="btn sub" data-act="setCur" data-id="${esc(p.id)}">開く</button></div>`; }).join('')}` : ''}
+  </div>`;
+}
+
+function viewPacks(){
+  const packs = Object.values(DB.packs);
+  return `<div class="band"><h1>問題集</h1><p>追加・書き出し・削除ができます</p></div>
+  <div class="sec"><h2>問題集を追加する</h2>
+    <div class="card dropzone" id="packDrop">
+      <label class="file"><input type="file" id="fileIn" multiple accept=".json,.csv,.tsv,.txt,application/json,text/csv,text/plain">＋ ファイルを選ぶ（.json / .csv・複数OK）</label>
+      <p class="dz-hint">パソコンでは、問題集ファイルをこの枠にドラッグ＆ドロップしても追加できます</p>
+      <p class="lbl">または、内容を貼り付けて追加</p>
+      <textarea id="pasteIn" placeholder="ここに問題集のJSONやCSVを貼り付け" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn full" data-act="addPaste">この内容で追加</button></div>
+      <div id="addMsg">${addMsg}</div>
+      <p class="muted" style="margin:12px 0 0">書き方は <button data-tab="help" style="color:var(--leaf);font-weight:700;text-decoration:underline;padding:0">使い方</button> にあります。同じ id の問題集を入れると上書きされます（記録は残ります）。</p>
+    </div>
+  </div>
+  <div class="sec"><h2>入っている問題集</h2>
+  ${packs.length ? packs.map(p => `<div class="card pk"><span class="chip">${esc(p.subject || '問題集')}</span><h3 style="margin-top:6px">${esc(p.title)}</h3>
+    <p class="meta">${p.questions.length}問${p.author ? ' ・ 作成：' + esc(p.author) : ''} ・ id: ${esc(p.id)}</p>
+    <p class="meta">${[...new Set(p.questions.map(q => q.category))].map(esc).join(' / ')}</p>
+    <div class="row" style="margin-top:12px"><button class="btn sub" data-act="exportPack" data-id="${esc(p.id)}">書き出し</button><button class="btn warn" data-act="delPack" data-id="${esc(p.id)}">削除</button></div></div>`).join('')
+  : `<div class="card empty">まだ何も入っていません。</div>`}
+  </div>`;
+}
+
+function growStrip(p, key, T){
+  if(!p) return '';
+  const g = stageOf(p);
+  return `<div class="grow"><div class="gmini">${sceneSvg(key, g.s)}</div><div class="ginfo">
+    <div class="gl"><b>${esc(T.stages[g.s])}</b>${g.s < 4 ? ` → ${esc(T.stages[g.s + 1])}` : ''}<span>${Q.gain ? `今回 +${Q.gain}` : ''}</span></div>
+    <div class="gbar"><i style="width:${Math.round(g.within * 100)}%"></i></div>
+    <div class="gs">${g.s >= 4 ? esc(T.done) : `あと ${g.need} ポイントで次の段階`}</div></div></div>`;
+}
+function viewQuiz(){
+  const it = Q.items[Q.i], q = it.q, n = Q.items.length, done = Q.picked !== null;
+  const correctIdx = q.answer - 1, tkey = themeKey(DB.packs[Q.pid]), T = THEMES[tkey];
+  const choices = it.ord.map((oi, k) => {
+    let cls = 'ch';
+    if(done){ if(oi === correctIdx) cls += ' ok'; else if(oi === Q.picked) cls += ' ng'; else cls += ' dim'; }
+    return `<button class="${cls}" data-act="pick" data-o="${oi}" ${done ? 'disabled' : ''}><span class="k">${KEYS[k]}</span><span>${esc(q.choices[oi])}</span></button>`;
+  }).join('');
+  let after = '';
+  if(done){
+    const ok = Q.picked === correctIdx;
+    const key = KEYS[it.ord.indexOf(correctIdx)];
+    after = `<div class="fb"><div class="v ${ok ? 'ok' : 'ng'}"><span>${ok ? '◯' : '✕'}</span>${ok ? esc(T.ok) : 'ざんねん…'}${ok ? `<i class="okic">${OK_ICON[tkey]}</i>` : ''}</div>
+      ${ok ? '' : `<p class="ans">正解は ${key}「${esc(q.choices[correctIdx])}」</p>`}
+      ${q.explanation ? `<p class="ex">${esc(q.explanation)}</p>` : ''}</div>
+      <p class="ask">いまの手ごたえは？ タップで次へ</p>
+      <div class="rates">${RT.map(r => `<button class="rt ${r.k}" data-act="rate" data-k="${r.k}">${r.l}<small>${r.h}</small></button>`).join('')}</div>`;
+  }
+  return `<div class="qbar"><button class="x" data-act="quit" aria-label="中断する">✕</button><div class="prog2">${progSvg(tkey, Q.i + (done ? 1 : 0), n)}</div><span class="r">${Q.i + 1} / ${n}</span></div><p class="pnote">${PROG_NOTE[tkey]}</p>${growStrip(DB.packs[Q.pid], tkey, T)}
+  <div class="qwrap">${Q.test ? '' : '<span class="chip tchip">復習（得点には入りません）</span> '}<span class="chip">${esc(q.category)}</span><h2 class="qtext">${esc(q.question)}</h2><div class="choices">${choices}</div>${after}</div>`;
+}
+
+function analyze(res){
+  const cnt = {again:0, hard:0, good:0, easy:0}; res.forEach(r => cnt[r.rating]++);
+  const unsure = res.filter(r => r.correct && (r.rating === 'again' || r.rating === 'hard'));
+  const over = res.filter(r => !r.correct && (r.rating === 'good' || r.rating === 'easy'));
+  const solid = res.filter(r => r.correct && r.rating === 'easy');
+  const cats = {};
+  res.forEach(r => { const c = cats[r.cat] ||= {n:0, ok:0, cnt:{again:0, hard:0, good:0, easy:0}}; c.n++; if(r.correct) c.ok++; c.cnt[r.rating]++; });
+  return {cnt, unsure, over, solid, cats};
+}
+
+function viewResult(){
+  const {pid, res} = LAST; const p = DB.packs[pid];
+  const qmap = Object.fromEntries((p ? p.questions : []).map(q => [q.id, q]));
+  const ok = res.filter(r => r.correct).length, n = res.length;
+  const A = analyze(res);
+  const pct = n ? Math.round(ok / n * 100) : 0;
+  const msg = pct >= 90 ? 'すばらしい！ほぼ完ぺき。' : pct >= 70 ? 'いい感じ！あと少しで完ぺき。' : pct >= 40 ? 'ここからが伸びどころ。' : '最初はみんなここから。くり返せば必ず伸びる！';
+  const check = res.filter(r => !r.correct || r.rating === 'again' || r.rating === 'hard');
+  const ins = [];
+  if(A.unsure.length) ins.push(`<div><b class="hard-c">あやふやゾーン ${A.unsure.length}問</b><p>正解したけど「もう一度」「難しい」を選んだ問題。テストで落としやすいので、解説を読み直そう。</p></div>`);
+  if(A.over.length) ins.push(`<div><b class="again-c">思いこみ注意 ${A.over.length}問</b><p>まちがえたのに「正解」「簡単」を選んだ問題。覚えちがいの可能性大。正しい答えを確認しよう。</p></div>`);
+  if(A.solid.length) ins.push(`<div><b class="easy-c">自信をもって正解 ${A.solid.length}問</b><p>「簡単」で正解できた問題。しっかり身についています。</p></div>`);
+  if(!ins.length) ins.push(`<div><b class="good-c">手ごたえと結果が一致</b><p>自分の理解度を正しくつかめています。この調子！</p></div>`);
+  const R = LAST.rec;
+  const tcard = !LAST.test ? `<div class="card tres"><p style="margin:0">復習の結果は最高得点には入りません。全問に挑戦すると記録されます。</p><button class="btn full" style="margin-top:12px" data-act="testStart" data-id="${esc(pid)}">全問に挑戦する</button></div>` : R ? `<div class="card tres">${R.better ? '<p class="up">最高得点を更新！</p>' : ''}
+      <p style="margin:0">これまでの最高 <b class="big">${R.best.score}</b> / ${R.best.total}問（${R.best.tries}回挑戦）</p>
+      ${passed(p, R.best) ? `<p class="good-c" style="margin:6px 0 0;font-weight:800">提出条件（${passLine(p, R.best.total)}問以上）クリア！ 提出できます</p>` : `<p style="margin:6px 0 0">提出できるのは正解率${passRateOf(p)}%（${passLine(p, R.best.total)}問）以上から。<b class="again-c">あと${passLine(p, R.best.total) - R.best.score}問！</b></p>`}
+      <div class="row" style="margin-top:12px">${passed(p, R.best) ? `<button class="btn full" data-act="toSubmit" data-id="${esc(pid)}">提出ファイルを作る</button>` : ''}<button class="btn ${passed(p, R.best) ? 'ghost' : ''} full" data-act="testStart" data-id="${esc(pid)}">もう一度挑戦する</button></div></div>`
+    : `<div class="card tres"><p style="margin:0">途中でやめたため、今回の得点は記録されていません。</p></div>`;
+  const gainTxt = LAST.gain ? `<p style="position:relative">成長 +${LAST.gain} ポイント${LAST.wait ? `（今日はもう伸びない問題 ${LAST.wait}問 → また明日）` : ''}</p>` : LAST.wait ? `<p style="position:relative">今日の成長はここまで。また明日挑戦すると、また育つよ</p>` : '';
+  const TT = themeOf(p), up = LAST.st1 > LAST.st0 ? `<p class="up2">${esc(TT.stages[LAST.st1])} ${LAST.st1 >= 4 ? 'に到達！' : 'に進んだ！'}</p>` : '';
+  return `<div class="band"><p style="font-weight:700;color:#fff;font-size:16px;position:relative">おつかれさま！</p>
+    <div class="score"><b>${ok}</b><span>/ ${n}問 正解（${pct}%）</span></div><p style="position:relative">${msg}</p>${gainTxt}${up}</div>
+  <div class="sec">${tcard}
+    <div class="card"><h3 style="font-size:17px">自己評価の内訳</h3>${rbar(A.cnt)}
+      <div class="legend">${RT.map(r => `<span><b style="background:var(--${r.k})"></b>${r.l} ${A.cnt[r.k]}</span>`).join('')}</div></div>
+    <div class="card"><h3 style="font-size:17px;margin-bottom:10px">ふりかえり</h3><div class="ins">${ins.join('')}</div></div>
+    <div class="card"><h3 style="font-size:17px">分野ごとの結果</h3>
+      <table class="ctab"><thead><tr><th>分野</th><th style="text-align:right">正解</th><th style="width:34%">自己評価</th></tr></thead><tbody>
+      ${Object.entries(A.cats).map(([c, v]) => `<tr><td>${esc(c)}</td><td class="n">${v.ok}/${v.n}</td><td>${rbar(v.cnt, 'mini')}</td></tr>`).join('')}
+      </tbody></table></div>
+    <div class="card"><h3 style="font-size:17px">要チェックの問題 ${check.length}問</h3>
+      <p class="muted" style="margin:2px 0 4px">まちがえた問題と「もう一度」「難しい」を選んだ問題</p>
+      ${check.length ? check.map(r => { const q = qmap[r.qid]; if(!q) return ''; return `<div class="ck"><div class="h"><span class="${r.correct ? 'good-c' : 'again-c'}">${r.correct ? '◯' : '✕'}</span><span class="pill" style="background:var(--${r.rating})">${RL[r.rating]}</span><span class="muted">${esc(q.category)}</span></div>
+        <p class="qq">${esc(q.question)}</p><p class="aa">正解：${esc(q.choices[q.answer - 1])}${!r.correct && r.pick != null ? `（あなたの答え：${esc(q.choices[r.pick])}）` : ''}</p>
+        ${q.explanation ? `<details><summary>解説を見る</summary>${esc(q.explanation)}</details>` : ''}</div>`; }).join('') : '<p class="empty">ゼロ！全問クリアです 🎉</p>'}
+    </div>
+    <div class="row" style="flex-direction:column;align-items:stretch;gap:10px;margin-bottom:20px">
+      ${check.length && p ? `<button class="btn sub full" data-act="retryCheck">要チェックの ${check.length}問 だけ復習</button>` : ''}
+      <button class="btn sub full" data-tab="home">ホームへもどる</button>
+    </div>
+  </div>`;
+}
+
+function viewRecord(){
+  const ss = DB.sessions;
+  const totalAns = ss.reduce((a, s) => a + s.res.length, 0);
+  const totalOk = ss.reduce((a, s) => a + s.res.filter(r => r.correct).length, 0);
+  const cum = {again:0, hard:0, good:0, easy:0};
+  Object.values(DB.stats).forEach(S => Object.values(S).forEach(s => RT.forEach(r => cum[r.k] += (s.r && s.r[r.k]) || 0)));
+  const packs = Object.values(DB.packs);
+  return `<div class="band"><h1>学習の記録</h1><p>自己評価から苦手を見つけよう</p>
+    <div class="stat3"><div><b>${ss.length}</b><span>学習回数</span></div><div><b>${totalAns}</b><span>解いた問題</span></div><div><b>${totalAns ? Math.round(totalOk / totalAns * 100) : 0}<small style="font-size:14px">%</small></b><span>正答率</span></div></div></div>
+  <div class="sec">
+  ${totalAns ? `<div class="card"><h3 style="font-size:17px">これまでの自己評価</h3>${rbar(cum)}<div class="legend">${RT.map(r => `<span><b style="background:var(--${r.k})"></b>${r.l} ${cum[r.k]}</span>`).join('')}</div></div>` : ''}
+  ${packs.map(p => {
+    const cats = [...new Set(p.questions.map(q => q.category))];
+    return `<div class="card"><h3 style="font-size:17px">${esc(p.title)}</h3>
+      <table class="ctab"><thead><tr><th>分野</th><th style="width:36%">習得状況</th><th style="text-align:right">習得</th></tr></thead><tbody>
+      ${cats.map(c => { const list = p.questions.filter(q => q.category === c); const k = packCounts(p.id, list); return `<tr><td>${esc(c)}</td><td><div class="mini" role="img" aria-label="習得${k.ok}・要復習${k.weak}・未学習${k.new}"><i style="width:${k.ok / list.length * 100}%;background:var(--good)"></i><i style="width:${k.weak / list.length * 100}%;background:var(--hard)"></i></div></td><td class="n">${k.ok}/${list.length}</td></tr>`; }).join('')}
+      </tbody></table>
+      <div class="legend" style="margin-top:8px"><span><b style="background:var(--good)"></b>習得</span><span><b style="background:var(--hard)"></b>要復習</span><span><b style="background:var(--mute)"></b>未学習</span></div></div>`;
+  }).join('')}
+  <div class="card"><h3 style="font-size:17px">最近の学習</h3>
+  ${ss.length ? ss.slice(0, 15).map(s => { const c = {again:0, hard:0, good:0, easy:0}; s.res.forEach(r => c[r.rating]++); const ok = s.res.filter(r => r.correct).length; return `<div class="sess"><span class="d">${fmtDate(s.at)}</span><span class="t">${esc(s.title)}${rbar(c, 'mini')}</span><span class="s">${ok}/${s.res.length}</span></div>`; }).join('') : '<p class="empty">まだ記録がありません。<br>問題を解くとここに残ります。</p>'}
+  </div>
+  <div class="card"><h3 style="font-size:17px">記録の書き出し</h3><p class="muted" style="margin:2px 0 12px">すべての解答（日時・問題・正誤・自己評価）をCSVにします。Excelやスプレッドシートで分析したり、先生に提出したりできます。</p>
+    <div class="row"><button class="btn sub" data-act="exportCsv">CSVを書き出す</button><button class="btn warn" data-act="reset">記録をリセット</button></div></div>
+  </div>`;
+}
+
+const SAMPLE_JSON = APP.sampleJSON, SAMPLE_CSV = APP.sampleCSV, ASK = APP.ask;
+
+function viewHelp(){
+  return `<div class="band"><h1>使い方</h1><p>解きかた・問題集の追加・フォーマット</p></div>
+  <div class="sec help">
+    <div class="card"><h3>1. 解きかた</h3><ol>
+      <li>ホームで問題集の「はじめる」をタップ。<b>全問</b>がランダムな順番で出ます。</li>
+      <li>正しいと思う選択肢をタップすると、すぐに<b>◯ / ✕</b>と解説が出ます。</li>
+      <li>いまの手ごたえを4つから選ぶと次の問題へ進みます。</li>
+      <li>最後まで解くと正答率・自己評価の内訳・分野ごとの結果・要チェック問題が出ます。<b>何回でも挑戦でき、いちばん多く正解した回が「最高得点」</b>として記録されます。</li></ol>
+      <div class="rlist">${RT.map(r => `<div><span class="pill" style="background:var(--${r.k})">${r.l}</span><span>${{again:'まったくわからなかった。すぐにもう一度やりたい',hard:'迷った・自信がない。カンで当たったときもこれ',good:'考えて正しく答えられた',easy:'すぐにわかった。もう出なくても大丈夫'}[r.k]}</span></div>`).join('')}</div>
+      <p class="muted" style="margin-top:10px"><b>成長ポイント</b>：正解して「正解」か「簡単」を選ぶと、その問題に1ポイント。同じ問題は<b>1日1ポイントまで</b>、1問3ポイントで満タンです。ポイントが25%たまるごとにホームの絵が1段階進むので、全問正解でも1日で最後まで育つことはありません。日をあけてくり返すほど育ちます。</p>
+      <p class="muted" style="margin-top:6px">「正解」「簡単」を選んで、しかも正解できた問題が<b>習得</b>になります。それ以外は<b>要復習</b>として、次から優先して出題されます。</p>
+    </div>
+    <div class="card"><h3>提出のしかた</h3><ol>
+      <li>提出できるのは、最高得点が<b>正解率6割以上</b>になってから（問題集によって変わることがあります）。</li>
+      <li>「提出」タブでクラス・出席番号・名前を入力。</li>
+      <li>「提出ファイルを作成」で保存し、Teamsの課題に添付して「提出」。</li>
+</ol></div>
+    <div class="card"><h3>先生向け：配布から評価まで</h3><ol>
+      <li><b>問題を作る</b>：Claudeに頼むか、下のフォーマットで作成。<code>theme</code> に${APP.unit}ごとのテーマ名を書くと、その${APP.unit}のデザインになります。</li>
+      <li><b>配布する（おすすめ：リンク）</b>：問題集ファイル（.json）を、このアプリと同じGitHubの置き場所にアップロードしておき、<code>アプリのURL?pack=ファイル名</code> のリンクをTeamsに貼ります。例：<code>https://ユーザー名.github.io/${APP.repo}/?pack=${APP.examplePack}</code>。生徒がタップすると、よんたくが開いて問題集が自動で追加されます。<code>?pack=a,b</code> のようにカンマでつなぐと複数まとめて追加できます。</li>
+      <li><b>配布する（ファイル）</b>：Teamsの課題の「参考資料」に問題集ファイルを添付し、生徒が「問題集」タブから追加する方法もあります。生徒が追加すると、ホームはその${APP.unit}のデザインに切りかわります。</li>
+      <li><b>生徒が取り組む</b>：生徒は問題集を追加し、全問に何回でも挑戦。</li>
+      <li><b>提出を受け取る</b>：生徒は提出ファイル（.txt）を課題に添付して「提出」。</li>
+      <li><b>まとめる</b>：提出物をダウンロードし、「提出」タブの<b>先生用：提出物をまとめてExcelに</b>で選ぶ（複数ファイル・zipのままでOK）。一覧を確認して「Excelで出力」。</li></ol>
+      <p class="muted">確認コードで、ファイルの得点などが書きかえられていないかを自動でチェックします。ちょっとした書きかえを防ぐためのしくみで、完全な不正防止ではありません。</p></div>
+    <div class="card"><h3>2. 問題集を追加（インストール）する</h3><ol>
+      <li>問題集ファイル（.json または .csv）を用意する。</li>
+      <li>「問題集」タブ →「ファイルから追加」で選ぶ。<br>または中身をコピーして、貼り付け欄に貼って「この内容で追加」。</li>
+      <li>ホームに問題集が出てきたら完了。</li></ol>
+      <p class="muted">スマホではファイルを選ぶより、<b>コピー＆貼り付け</b>がかんたんです。まちがいがあれば何問目のどこが悪いかを表示します。</p>
+    </div>
+    <div class="card"><h3>3. フォーマット（JSON）</h3>
+      <table class="ftab"><tbody>
+        <tr><td>format</td><td>"yontaku/1"（固定）</td></tr>
+        <tr><td>id</td><td>問題集の識別名。半角英数字とハイフン。同じidを入れると上書き</td></tr>
+        <tr><td>title</td><td>問題集の名前</td></tr>
+        <tr><td>subject</td><td>教科名（省略可）</td></tr>
+        <tr><td>description</td><td>説明（省略可）</td></tr>
+        <tr><td>theme</td><td>${APP.unit}ごとのデザイン。${THEME_IDS.map(k => `<code>${k}</code>（${esc(THEMES[k].chap)}）`).join('／')}。同じ${APP.unit}の${APP.sub}は同じ theme にします。省略時は ${THEME_IDS[0]}</td></tr>
+        <tr><td>passRate</td><td>提出できる正解率（％）。最高得点がこの割合以上になると提出できる。省略時は 60</td></tr>
+        <tr><td>shuffle</td><td>選択肢の順番を毎回入れかえるか。true / false（省略時 true）</td></tr>
+        <tr><td>questions</td><td>問題のリスト。1問ずつ下の項目を書く</td></tr>
+        <tr><td>&nbsp;└ id</td><td>問題の識別名（記録のひもづけに使う。変えないこと）</td></tr>
+        <tr><td>&nbsp;└ category</td><td>分野名。結果の分析や出題範囲の選択に使う</td></tr>
+        <tr><td>&nbsp;└ question</td><td>問題文</td></tr>
+        <tr><td>&nbsp;└ choices</td><td>選択肢4つ</td></tr>
+        <tr><td>&nbsp;└ answer</td><td>正解の番号（1〜4）。選択肢の何番目が正解か</td></tr>
+        <tr><td>&nbsp;└ explanation</td><td>解説（省略可）</td></tr>
+      </tbody></table>
+      <div class="code"><button data-act="copy" data-src="json">コピー</button><pre><code>${esc(SAMPLE_JSON)}</code></pre></div>
+      <button class="btn sub" data-act="dlTemplate" data-src="json" style="margin-top:6px">テンプレートを保存</button>
+    </div>
+    <div class="card"><h3>4. フォーマット（CSV・Excel用）</h3>
+      <p>Excelやスプレッドシートで作るなら、1行1問で次の8列にします。先頭の <code>#タイトル:</code> 行は省略できます。表をそのままコピーして貼り付けてもOK。</p>
+      <p class="muted">カテゴリ ／ 問題 ／ 選択肢1〜4 ／ 正解（1〜4）／ 解説</p>
+      <div class="code"><button data-act="copy" data-src="csv">コピー</button><pre><code>${esc(SAMPLE_CSV)}</code></pre></div>
+      <button class="btn sub" data-act="dlTemplate" data-src="csv" style="margin-top:6px">テンプレートを保存</button>
+    </div>
+    <div class="card"><h3>5. Claudeに問題を作ってもらう</h3>
+      <p>チャットでこのように頼むと、そのまま貼り付けられる問題集ができます。</p>
+      <div class="say">${esc(ASK)}</div>
+      <p class="muted">「難しめに」「計算問題を多めに」「〇〇の単元だけ」など、条件を加えて頼めます。</p>
+    </div>
+  </div>`;
+}
+
+function render(){
+  const tabs = $('#tabs');
+  tabs.style.display = (tab === 'quiz') ? 'none' : '';
+  document.querySelectorAll('#tabs button').forEach(b => b.toggleAttribute('aria-current', false) || (b.dataset.tab === tab && b.setAttribute('aria-current', 'page')));
+  const tp = tab === 'quiz' && Q ? DB.packs[Q.pid] : tab === 'result' && LAST ? DB.packs[LAST.pid] : curPack();
+  applyTheme(themeKey(tp));
+  view.innerHTML = tab === 'home' ? viewHome() : tab === 'packs' ? viewPacks() : tab === 'quiz' ? viewQuiz() : tab === 'result' ? viewResult() : tab === 'record' ? viewRecord() : tab === 'submit' ? viewSubmit() : viewHelp();
+  if(tab === 'packs'){ const f = $('#fileIn'); if(f) f.addEventListener('change', onFile); }
+  if(tab === 'submit'){ const f = $('#ck-files'); if(f) f.addEventListener('change', onCkFiles); }
+}
+
+/* ---------- 提出 ---------- */
+function subData(){
+  const p = DB.packs[subPid], b = p && bestOf(p.id), pr = DB.profile || {};
+  if(!p || !b) return null;
+  return {p, b, pr, code:vcode(p.id, pr.cls || '', pr.no || '', b.score, b.total), ok:everOk(p), line:passLine(p, b.total), pass:passed(p, b), rate:passRateOf(p)};
+}
+function subText(d){
+  return ['【よんたく 提出カード】',
+    `問題集: ${d.p.title}`, `問題集ID: ${d.p.id}`,
+    `クラス: ${d.pr.cls || ''}`, `出席番号: ${d.pr.no || ''}`, `名前: ${d.pr.name || ''}`,
+    `最高得点: ${d.b.score} / ${d.b.total}`, `提出条件: 正解率${d.rate}%以上（${d.line}問以上）達成`, `挑戦回数: ${d.b.tries}`,
+    `最高得点の日時: ${fmtFull(d.b.at)}`, `正解したことのある問題: ${d.ok} / ${d.p.questions.length}`,
+    `作成日時: ${fmtFull(Date.now())}`, `確認コード: ${d.code}`].join('\n');
+}
+const subOk = () => { const d = subData(); return !!(d && d.pass); };
+function cardHtml(){
+  const d = subData();
+  if(!d) return `<div class="subcard none"><p>まだこの問題集を最後まで解いていません。<br>ホームの「はじめる」から全問に挑戦しよう。</p></div>`;
+  const miss = ['cls','no','name'].filter(k => !(d.pr[k] || '').trim());
+  if(!d.pass) return `<div class="subcard none lock"><p style="margin:0;font-weight:800;font-size:17px;color:var(--ink)">まだ提出できません</p>
+    <p style="margin:6px 0 0">提出できるのは、最高得点が<b>正解率${d.rate}%以上（${d.line}問以上 / ${d.b.total}問）</b>になってからです。</p>
+    <div class="lockbar"><i style="width:${Math.min(100, d.b.score / d.line * 100)}%"></i></div>
+    <p style="margin:4px 0 12px">いまの最高得点 <b>${d.b.score}問</b> ・ 提出まで<b>あと${d.line - d.b.score}問</b></p>
+    <button class="btn full" data-act="testStart" data-id="${esc(d.p.id)}">もう一度挑戦する</button></div>`;
+  return `<div class="subcard" id="subcard">
+    <div class="sc-top"><span class="r">よんたく 提出カード</span><span>${esc(fmtFull(Date.now()))}</span></div>
+    <p class="sc-pack">${esc(d.p.title)}</p>
+    <p class="sc-who">${miss.length ? '<span class="sc-miss">↑ クラス・出席番号・名前を入力してね</span>' : `${esc(d.pr.cls)}　${esc(d.pr.no)}番　${esc(d.pr.name)}`}</p>
+    <div class="sc-score"><b>${d.b.score}</b><span>/ ${d.b.total}問<br>最高得点（提出条件 ${d.line}問以上 ✓）</span></div>
+    <div class="sc-grid"><div><span>挑戦回数</span><b>${d.b.tries}回</b></div><div><span>最高得点の日時</span><b>${esc(fmtFull(d.b.at))}</b></div><div><span>正解したことのある問題</span><b>${d.ok} / ${d.p.questions.length}</b></div></div>
+    <div class="sc-code"><span>確認コード</span><b>${miss.length ? '----' : d.code}</b></div>
+  </div>`;
+}
+function viewSubmit(){
+  const packs = Object.values(DB.packs), pr = DB.profile || {};
+  if(!subPid || !DB.packs[subPid]) subPid = ((packs.find(p => bestOf(p.id)) || packs[0]) || {}).id || null;
+  const inp = (k, label, ph, mode) => `<label class="fl"><span>${label}</span><input id="prof-${k}" data-prof="${k}" value="${esc(pr[k] || '')}" placeholder="${ph}" ${mode ? `inputmode="${mode}"` : ''} autocomplete="off"></label>`;
+  return `<div class="band"><h1>提出</h1><p>最高得点の提出ファイルをつくります</p></div>
+  <div class="sec">
+    <div class="card"><h3 style="font-size:17px;margin-bottom:6px">あなたの情報</h3>
+      <div class="fgrid">${inp('cls','クラス','例：1年3組')}${inp('no','出席番号','例：12','numeric')}</div>${inp('name','名前','例：山田 花子')}
+      <p class="muted" style="margin:6px 0 0">この端末に保存され、次からは入力不要です。</p></div>
+    ${packs.length > 1 ? `<p class="lbl">提出する問題集</p><div class="tg" style="margin-bottom:12px">${packs.map(p => `<button data-act="subPick" data-id="${esc(p.id)}" aria-pressed="${p.id === subPid}">${esc(p.title)}</button>`).join('')}</div>` : ''}
+    <div id="cardWrap">${cardHtml()}</div>
+    <div class="row" style="flex-direction:column;align-items:stretch;gap:10px;margin:14px 0 18px">
+      <button class="btn full" data-act="saveSub" ${canSave() && subOk() ? '' : 'disabled'}>提出ファイルを作成</button>
+      <button class="btn ghost full" data-act="copySub" ${subOk() ? '' : 'disabled'}>クリップボードにコピー</button>
+      ${canSave() ? '' : '<p class="err" style="margin:0">この画面ではファイルを作れません。先生から配られた<b>生徒用のリンク</b>でアプリを開いてください。</p>'}
+    </div>
+    <div class="card help"><h3>Teamsの課題で提出する</h3>
+<ol>
+        <li>「提出ファイルを作成」を押すと、<b>よんたく提出_クラス_番号_名前.txt</b> が保存されます（iPhoneは「ファイル」アプリのダウンロード、Androidは「ダウンロード」フォルダ）。</li>
+        <li>Teamsで先生が出した<b>課題</b>を開く。</li>
+        <li>「自分の作業」の<b>「＋作業を追加」→「このデバイスからアップロード」</b>で、保存したファイルを選んで添付。</li>
+        <li><b>「提出」</b>を押して完了。</li></ol>
+      <p class="muted">何回でも挑戦できます。得点が上がったら、締め切り前ならTeamsで提出を取り消し、新しいファイルに差しかえて提出し直そう。ファイルの中身は書きかえないでね（確認コードで分かります）。</p></div>
+    <details class="card teach" ${chk.rows.length ? 'open' : ''}><summary><h3 style="display:inline;font-size:17px">先生用：提出物をまとめてExcelに</h3></summary>
+      ${viewCheck()}
+    </details>
+  </div>`;
+}
+function viewCheck(){
+  return `<p class="muted">Teamsで集めた提出ファイル（.txt、またはそれをまとめた.zip）を選ぶと、1つの表にまとめます。同じ生徒が何回も出している場合は、最高得点の1件にまとめます。</p>
+    <p class="dz-hint" style="margin-top:10px">提出ファイルやzipを、この枠にドラッグ＆ドロップしても読み込めます</p><label class="file dropzone" id="ckDrop" style="margin-top:6px"><input type="file" id="ck-files" multiple accept=".txt,.docx,.zip,.json,text/plain,application/zip,application/vnd.openxmlformats-officedocument.wordprocessingml.document">＋ 提出ファイルを選ぶ（複数・zip可）</label>
+    <details style="margin-top:10px"><summary style="color:var(--leaf);font-weight:700;cursor:pointer;min-height:36px">テキストを貼り付けて追加する</summary>
+      <textarea id="ck-paste" placeholder="【よんたく 提出カード】から始まるテキストを貼り付け（何人分でも可）" spellcheck="false"></textarea>
+      <button class="btn sub full" data-act="checkMany" style="margin-top:8px">貼り付けた内容を追加</button></details>
+    <div id="ckMany">${chkTable()}</div>`;
+}
+function chkTable(){
+  const msg = chk.msg ? `<p class="okmsg">${esc(chk.msg)}</p>` : '';
+  if(!chk.rows.length) return msg;
+  const ng = chk.rows.filter(r => !r.ok || r.under).length;
+  return `${msg}<p style="margin:14px 0 4px;font-weight:700">${chk.rows.length}人分${ng ? `（<span class="again-c">要確認 ${ng}件</span>）` : ''}</p>${chk.ngd ? `<p class="muted" style="margin:0 0 6px"><span class="again-c">書きかえの疑いがあるファイルが${chk.ngd}件</span>ありました。同じ生徒の正しいファイルがあったため、一覧にはそちらを表示しています。</p>` : ''}
+    <div class="scroll"><table class="ctab"><thead><tr><th>クラス</th><th>番号</th><th>名前</th><th>問題集</th><th style="text-align:right">最高得点</th><th style="text-align:right">挑戦</th><th>確認</th></tr></thead><tbody>
+    ${chk.rows.map(r => `<tr><td>${esc(r.cls)}</td><td>${esc(r.no)}</td><td>${esc(r.name)}</td><td>${esc(r.title)}</td><td class="n">${esc(r.score)}/${esc(r.total)}</td><td class="n">${esc(r.tries)}</td><td class="${r.ok && !r.under ? 'good-c' : 'again-c'}" style="font-weight:800;white-space:nowrap">${!r.ok ? '✕ 不一致' : r.under ? '✕ 条件未達' : '✓ OK'}</td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="row" style="margin-top:12px">${canSave() ? '<button class="btn" data-act="xlsxOut">Excelで出力（.xlsx）</button><button class="btn sub" data-act="csvOut">CSVで出力</button>' : ''}<button class="btn sub" data-act="copyChk">表をコピー</button><button class="btn warn" data-act="clearChk">クリア</button></div>`;
+}
+function parseSubs(text, src){
+  const blocks = String(text).split(/【\s*よんたく\s*提出カード\s*】/).slice(1);
+  return blocks.map(bk => {
+    const m = {};
+    bk.split(/\r?\n/).forEach(l => { const i = l.search(/[:：]/); if(i > 0) m[l.slice(0, i).trim()] = l.slice(i + 1).trim(); });
+    const sc = (m['最高得点'] || '').split(/[\/／]/).map(s => z2h(s));
+    const r = {pid:m['問題集ID'] || '', title:m['問題集'] || '', cls:m['クラス'] || '', no:z2h(m['出席番号'] || ''), name:m['名前'] || '', score:sc[0] || '', total:sc[1] || '', tries:(z2h(m['挑戦回数'] || '')).replace(/[^0-9]/g, ''), bestAt:m['最高得点の日時'] || '', madeAt:m['作成日時'] || '', code:z2h(m['確認コード'] || '').toUpperCase(), src:src || ''};
+    r.ok = !!r.pid && vcode(r.pid, r.cls, r.no, r.score, r.total) === r.code;
+    const rt = Number(((m['提出条件'] || '').match(/(\d+(?:\.\d+)?)\s*%/) || [])[1] || 60);
+    r.under = Number(r.total) > 0 && Number(r.score) < Math.ceil(Number(r.total) * rt / 100 - 1e-9);
+    return r;
+  });
+}
+function addRows(rows){
+  const all = chk.rows.concat(rows), map = new Map();
+  let dup = 0; chk.ngd = chk.ngd || 0;
+  const rank = r => [r.ok ? 1 : 0, Number(r.total) ? Number(r.score) / Number(r.total) : 0, Date.parse(r.madeAt) || 0];
+  const better = (a, b) => { const x = rank(a), y = rank(b); for(let i = 0; i < 3; i++){ if(x[i] !== y[i]) return x[i] > y[i]; } return false; };
+  all.forEach(r => { const k = [r.pid, nrm(r.cls), nrm(r.no)].join('|'); const o = map.get(k); if(o){ dup++; const keep = better(r, o) ? r : o, drop = keep === r ? o : r; if(!drop.ok) chk.ngd++; map.set(k, keep); } else map.set(k, r); });
+  chk.rows = [...map.values()].sort((a, b) => (a.title).localeCompare(b.title, 'ja') || nrm(a.cls).localeCompare(nrm(b.cls), 'ja') || (Number(a.no) - Number(b.no)) || a.no.localeCompare(b.no));
+  return dup;
+}
+function loadLib(url, name){
+  if(window[name]) return Promise.resolve(window[name]);
+  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = url; s.onload = () => window[name] ? res(window[name]) : rej(new Error(name)); s.onerror = () => rej(new Error(name)); document.head.appendChild(s); });
+}
+const JSZIP = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+const SHEETJS = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+const decodeXml = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(n)).replace(/&amp;/g, '&');
+async function docxText(buf){
+  const Z = await loadLib(JSZIP, 'JSZip');
+  const zip = await Z.loadAsync(buf);
+  const f = zip.file('word/document.xml'); if(!f) return '';
+  const xml = await f.async('string');
+  return decodeXml(xml.replace(/<w:tab\/>/g, '\t').replace(/<w:br\/>/g, '\n').replace(/<\/w:p>/g, '\n').replace(/<[^>]+>/g, ''));
+}
+async function readAny(name, getBuf, getText, out){
+  const ext = (name.split('.').pop() || '').toLowerCase();
+  if(ext === 'zip'){
+    const Z = await loadLib(JSZIP, 'JSZip');
+    const zip = await Z.loadAsync(await getBuf());
+    for(const e of Object.values(zip.files)){ if(e.dir || /(^|\/)(__MACOSX|\.)/.test(e.name)) continue; await readAny(e.name, () => e.async('arraybuffer'), () => e.async('string'), out); }
+  } else if(ext === 'docx'){
+    out.push(...parseSubs(await docxText(await getBuf()), name.split('/').pop()));
+  } else if(/^(txt|json|text|md)$/.test(ext)){
+    out.push(...parseSubs(await getText(), name.split('/').pop()));
+  }
+}
+async function onCkFiles(e){ const files = [...(e.target.files || [])]; e.target.value = ''; return ckFiles(files); }
+async function ckFiles(files){
+  if(!files.length) return;
+  chk.msg = `読み込み中…（${files.length}ファイル）`; $('#ckMany').innerHTML = chkTable();
+  const out = []; let bad = 0;
+  for(const f of files){ try{ const n = out.length; await readAny(f.name, () => f.arrayBuffer(), () => f.text(), out); if(out.length === n) bad++; }catch(err){ bad++; } }
+  const dup = addRows(out);
+  chk.msg = `${out.length}件を読み込みました。${dup ? `同じ生徒の重複${dup}件は最高得点の1件にまとめました。` : ''}${bad ? `提出内容が読み取れないファイルが${bad}件ありました。` : ''}`;
+  $('#ckMany').innerHTML = chkTable();
+}
+const OUTHEAD = ['クラス','出席番号','名前','問題集','問題集ID','最高得点','問題数','正答率(%)','挑戦回数','最高得点の日時','提出ファイル作成日時','確認','元のファイル'];
+const outRows = () => chk.rows.map(r => [r.cls, Number(r.no) || r.no, r.name, r.title, r.pid, Number(r.score), Number(r.total), Number(r.total) ? Math.round(Number(r.score) / Number(r.total) * 1000) / 10 : '', Number(r.tries) || '', r.bestAt, r.madeAt, !r.ok ? '不一致' : r.under ? '条件未達' : 'OK', r.src]);
+const stamp = () => { const d = new Date(); return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`; };
+async function xlsxOut(){
+  try{
+    const X = await loadLib(SHEETJS, 'XLSX');
+    const ws = X.utils.aoa_to_sheet([OUTHEAD].concat(outRows()));
+    ws['!cols'] = [8,8,14,22,20,8,8,9,8,16,16,8,24].map(w => ({wch:w}));
+    const wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, '提出まとめ');
+    const buf = X.write(wb, {bookType:'xlsx', type:'array'});
+    await saveFile(`提出まとめ_${stamp()}.xlsx`, new Blob([buf]), true);
+  }catch(e){ toast('Excelファイルを作れませんでした。CSVで出力してください'); }
+}
+
+/* ---------- シート（出題設定・確認） ---------- */
+function closeSheet(){ $('#sheetRoot').innerHTML = ''; }
+function openSheet(html){ $('#sheetRoot').innerHTML = `<div class="sheet-bg" data-act="sheetBg"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`; }
+let askFn = null;
+function ask(title, body, ok, fn, danger, cancel){
+  askFn = fn;
+  openSheet(`<h3>${esc(title)}</h3><p class="muted">${body}</p><div class="row" style="margin-top:16px"><button class="btn sub" style="flex:1" data-act="close">${esc(cancel || 'キャンセル')}</button><button class="btn ${danger ? 'warn' : ''}" style="flex:1" data-act="askOk">${esc(ok)}</button></div>`);
+}
+function poolOf(s){
+  const p = DB.packs[s.pid];
+  const pr = {weak:0, new:1, ok:2};
+  let list = p.questions.filter(q => s.cats.has(q.category));
+  if(s.mode === 'weak') list = list.filter(q => status(p.id, q) === 'weak');
+  if(s.mode === 'new') list = list.filter(q => status(p.id, q) === 'new');
+  return shuffle(list.slice()).sort((a, b) => pr[status(p.id, a)] - pr[status(p.id, b)]);
+}
+function openSetup(pid, mode){
+  const p = DB.packs[pid]; if(!p) return;
+  const cats = [...new Set(p.questions.map(q => q.category))];
+  setup = {pid, all:cats, cats:new Set(cats), count:10, mode:mode || 'all'};
+  renderSetup();
+}
+function renderSetup(){
+  const s = setup, p = DB.packs[s.pid];
+  const pool = poolOf(s), n = s.count ? Math.min(s.count, pool.length) : pool.length;
+  const tb = (act, val, label, on) => `<button data-act="${act}" data-v="${esc(val)}" aria-pressed="${on}">${esc(label)}</button>`;
+  openSheet(`<h3>${esc(p.title)}</h3><p class="muted">苦手・まだ解いていない問題から優先して出ます</p>
+    <p class="lbl">分野</p><div class="tg">${tb('allCats', '', s.cats.size === s.all.length ? 'すべて解除' : 'すべて選ぶ', false)}${s.all.map(c => tb('cat', c, c, s.cats.has(c))).join('')}</div>
+    <p class="lbl">出題のしかた</p><div class="tg">${[['all','ぜんぶから'],['weak','苦手だけ'],['new','まだ解いていない問題']].map(([v, l]) => tb('mode', v, l, s.mode === v)).join('')}</div>
+    <p class="lbl">問題数</p><div class="tg">${[[5,'5問'],[10,'10問'],[20,'20問'],[0,'ぜんぶ']].map(([v, l]) => tb('count', v, l, s.count === v)).join('')}</div>
+    <div class="row" style="margin-top:22px"><button class="btn sub" data-act="close">とじる</button><button class="btn" style="flex:1" data-act="go" ${n ? '' : 'disabled style="flex:1;opacity:.45"'}>${n ? `${n}問 スタート` : '出題できる問題がありません'}</button></div>`);
+}
+
+/* ---------- 段階アップの演出 ---------- */
+function showStageUp(p, s){
+  const key = themeKey(p), T = THEMES[key];
+  openSheet(`<div class="lvup"><div class="lvsc">${sceneSvg(key, s)}</div>
+    <p class="muted" style="margin:12px 0 0;text-align:center">${esc(T.chap)}</p>
+    <h3 style="text-align:center;font-size:24px;margin:2px 0 0">${esc(T.stages[s])} ${s >= 4 ? 'に到達！' : key === 'cell' ? 'が加わった！' : 'に進んだ！'}</h3>
+    <p style="text-align:center;margin:6px 0 16px">${s >= 4 ? esc(T.done) : `次は <b>${esc(T.stages[s + 1])}</b>。この調子！`}</p>
+    <button class="btn full" data-act="close">つづける</button></div>`);
+}
+
+/* ---------- 出題 ---------- */
+function start(pid, qs, test){
+  const p = DB.packs[pid];
+  DB.cur = pid;
+  Q = {pid, st0:stageOf(p).s, test:!!test, at:Date.now(), i:0, picked:null, res:[], items:qs.map(q => { const ord = q.choices.map((_, i) => i); if(p.shuffle !== false) shuffle(ord); return {q, ord}; })};
+  tab = 'quiz'; closeSheet(); render(); window.scrollTo(0, 0);
+}
+function rate(k){
+  const it = Q.items[Q.i], q = it.q, correct = Q.picked === q.answer - 1;
+  Q.res.push({qid:q.id, cat:q.category, correct, rating:k, pick:Q.picked});
+  const S = DB.stats[Q.pid] ||= {};
+  const s = S[q.id] ||= {n:0, c:0, r:{again:0, hard:0, good:0, easy:0}};
+  const p = DB.packs[Q.pid], before = p ? stageOf(p).s : 0;
+  s.n++; if(correct) s.c++; s.r[k]++; s.lr = k; s.lc = correct; s.t = Date.now();
+  let grew = false;
+  if(correct && (k === 'good' || k === 'easy') && (s.lv || 0) < LV_MAX && s.lvDay !== todayStr()){ s.lv = (s.lv || 0) + 1; s.lvDay = todayStr(); grew = true; Q.gain = (Q.gain || 0) + 1; }
+  else if(correct && (k === 'good' || k === 'easy') && (s.lv || 0) < LV_MAX) Q.wait = (Q.wait || 0) + 1;
+  const after = p ? stageOf(p).s : 0;
+  Q.i++; Q.picked = null;
+  if(Q.i >= Q.items.length) return finish();
+  save(); render(); window.scrollTo(0, 0);
+  if(after > before) showStageUp(p, after);
+}
+function finish(){
+  if(Q.res.length){
+    const full = Q.res.length === Q.items.length;
+    const isTest = Q.test && full;
+    let rec = null;
+    if(isTest){
+      const score = Q.res.filter(r => r.correct).length, total = Q.items.length;
+      const b = bestOf(Q.pid);
+      const tries = (b ? b.tries : 0) + 1;
+      const better = !b || score / total > b.score / b.total || (score === b.score && total > b.total);
+      DB.best[Q.pid] = better ? {score, total, at:Date.now(), tries} : Object.assign({}, b, {tries});
+      rec = {score, total, better, best:DB.best[Q.pid]};
+    }
+    DB.sessions.unshift({pid:Q.pid, title:(DB.packs[Q.pid] || {}).title || '', at:Q.at, end:Date.now(), res:Q.res, test:isTest});
+    DB.sessions = DB.sessions.slice(0, 80);
+    save();
+    LAST = {pid:Q.pid, res:Q.res, test:Q.test, full, rec, gain:Q.gain || 0, wait:Q.wait || 0, st0:Q.st0, st1:DB.packs[Q.pid] ? stageOf(DB.packs[Q.pid]).s : Q.st0};
+    tab = 'result';
+  } else tab = 'home';
+  Q = null; closeSheet(); render(); window.scrollTo(0, 0);
+}
+
+/* ---------- 追加・書き出し ---------- */
+function showAdd(ok, errs){
+  addMsg = ok ? `<div class="okmsg">${ok}</div>` : `<div class="err"><b>追加できませんでした</b><ul>${errs.slice(0, 12).map(e => `<li>${esc(e)}</li>`).join('')}${errs.length > 12 ? `<li>ほか ${errs.length - 12}件</li>` : ''}</ul></div>`;
+  const m = $('#addMsg'); if(m) m.innerHTML = addMsg;
+}
+function tryAdd(text, fname){
+  try{
+    const pack = parseText(text, fname);
+    const existed = install(pack);
+    showAdd(`「${esc(pack.title)}」（${pack.questions.length}問）を${existed ? '上書き' : '追加'}しました。ホームから始められます。`);
+    toast(existed ? '問題集を上書きしました' : '問題集を追加しました');
+    return true;
+  }catch(e){ showAdd(null, Array.isArray(e) ? e : [String(e && e.message || e)]); return false; }
+}
+function onFile(e){ addPackFiles([...(e.target.files || [])]); e.target.value = ''; }
+async function addPackFiles(files){
+  if(!files.length) return;
+  const okMsgs = [], errs = [];
+  for(const f of files){
+    let text;
+    try{ text = await f.text(); }catch(err){ errs.push(`${f.name}：ファイルを読み込めませんでした`); continue; }
+    try{
+      const pack = parseText(text, f.name.replace(/\.[^.]+$/, ''));
+      const existed = install(pack);
+      okMsgs.push(`「${esc(pack.title)}」（${pack.questions.length}問）を${existed ? '上書き' : '追加'}`);
+    }catch(e){ (Array.isArray(e) ? e : [String(e && e.message || e)]).slice(0, 6).forEach(m => errs.push(`${f.name}：${m}`)); }
+  }
+  if(okMsgs.length) render();
+  addMsg = (okMsgs.length ? `<div class="okmsg">${okMsgs.join('<br>')}しました。</div>` : '') + (errs.length ? `<div class="err"><b>追加できなかったファイルがあります</b><ul>${errs.slice(0, 12).map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>` : '');
+  const m = $('#addMsg'); if(m) m.innerHTML = addMsg;
+  if(okMsgs.length) toast(okMsgs.length > 1 ? `${okMsgs.length}つの問題集を追加しました` : '問題集を追加しました');
+}
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); return true; }catch(e){}
+  try{ const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok; }catch(e){ return false; }
+}
+let dlNS;
+const dlP = (async () => { try{ return window.claude && window.claude.use ? await window.claude.use('downloads') : null; }catch(e){ return null; } })().then(d => { dlNS = d; if(tab === 'submit') render(); });
+const canSave = () => !!dlNS || !window.claude;
+async function saveFile(filename, data){
+  if(dlNS){ try{ await dlNS.save({filename, data}); toast('保存しました'); return; }catch(e){ if(e && /declin|cancel|abort/i.test(String(e.code || e.name || e.message))) return; } }
+  if(!window.claude){
+    try{
+      const type = /\.txt$/.test(filename) ? 'text/plain;charset=utf-8' : /\.csv$/.test(filename) ? 'text/csv;charset=utf-8' : 'application/octet-stream';
+      const blob = data instanceof Blob ? data : new Blob([data], {type});
+      const u = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = u; a.download = filename; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 10000);
+      toast('ファイルを保存しました'); return;
+    }catch(e){}
+  }
+  if(typeof data !== 'string') return toast('この画面ではファイルを保存できませんでした');
+  toast(await copyText(data) ? '保存できない環境のためコピーしました。メモ帳などに貼り付けてください' : '保存できませんでした');
+}
+const csvCell = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+function exportCsv(){
+  const rows = [['日時','問題集','分野','問題ID','問題','正誤','あなたの答え','正解','自己評価']];
+  DB.sessions.slice().reverse().forEach(s => {
+    const p = DB.packs[s.pid]; const qm = Object.fromEntries((p ? p.questions : []).map(q => [q.id, q]));
+    const d = new Date(s.at); const ds = `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`;
+    s.res.forEach(r => { const q = qm[r.qid]; rows.push([ds, s.title, r.cat, r.qid, q ? q.question : '', r.correct ? '正解' : '不正解', q && r.pick != null ? q.choices[r.pick] : '', q ? q.choices[q.answer - 1] : '', RL[r.rating]]); });
+  });
+  saveFile('よんたく_学習記録.csv', '\uFEFF' + rows.map(r => r.map(csvCell).join(',')).join('\r\n'));
+}
+
+let tt;
+function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); }
+
+/* ---------- 操作 ---------- */
+document.addEventListener('click', e => {
+  const tb = e.target.closest('[data-tab]');
+  if(tb){ tab = tb.dataset.tab; addMsg = ''; closeSheet(); render(); window.scrollTo(0, 0); return; }
+  const el = e.target.closest('[data-act]'); if(!el) return;
+  const a = el.dataset.act, id = el.dataset.id;
+  if(a === 'sheetBg'){ if(e.target === el) closeSheet(); return; }
+  if(a === 'close') return closeSheet();
+  if(a === 'askOk'){ const f = askFn; askFn = null; closeSheet(); if(f) f(); return; }
+  if(a === 'setCur'){ DB.cur = id; save(); render(); window.scrollTo(0, 0); return; }
+  if(a === 'testStart'){ const p = DB.packs[id]; if(!p) return; closeSheet(); return start(id, shuffle(p.questions.slice()).slice(0, testN(p)), true); }
+  if(a === 'toSubmit' || a === 'subPick'){ subPid = id; tab = 'submit'; render(); if(a === 'toSubmit') window.scrollTo(0, 0); return; }
+  if(a === 'copySub' || a === 'saveSub'){
+    const d = subData(); if(!d) return toast('先に全問を最後まで解いてね');
+    if(!d.pass) return toast(`正解率${d.rate}%（${d.line}問）以上になると提出できます`);
+    if(!['cls','no','name'].every(k => (d.pr[k] || '').trim())) return toast('クラス・出席番号・名前を入力してね');
+    if(a === 'saveSub') return saveFile(`よんたく提出_${(d.pr.cls || '').replace(/[^\p{L}\p{N}_-]/gu, '')}_${nrm(d.pr.no)}_${(d.pr.name || '').replace(/[^\p{L}\p{N}_-]/gu, '')}.txt`, subText(d));
+    copyText(subText(d)).then(ok => toast(ok ? 'コピーしました' : 'コピーできませんでした')); return;
+  }
+  if(a === 'checkOneX'){
+    const g = i => ($('#' + i) || {}).value || '';
+    const p = DB.packs[g('ck-pid')]; if(!p) return;
+    const total = z2h(g('ck-total')) || testN(p);
+    const ok = vcode(p.id, g('ck-cls'), g('ck-no'), z2h(g('ck-score')), total) === z2h(g('ck-code')).toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^(.{4})(.{4})$/, '$1-$2');
+    $('#ckOne').innerHTML = ok ? `<div class="vres ok">✓ 確認コードが一致しました（${esc(z2h(g('ck-score')))} / ${esc(total)}問）</div>` : `<div class="vres ng">✕ 一致しません。入力ミスがないか、問題集・問題数が合っているかを確かめてください。</div>`;
+    return;
+  }
+  if(a === 'checkMany'){ const rows = parseSubs(($('#ck-paste') || {}).value || '', '貼り付け'); if(!rows.length){ chk.msg = '提出用テキストが見つかりませんでした。'; } else { const dup = addRows(rows); chk.msg = `${rows.length}件を追加しました。${dup ? `重複${dup}件は最高得点の1件にまとめました。` : ''}`; $('#ck-paste').value = ''; } $('#ckMany').innerHTML = chkTable(); return; }
+  if(a === 'xlsxOut') return xlsxOut();
+  if(a === 'csvOut') return saveFile(`提出まとめ_${stamp()}.csv`, '\uFEFF' + [OUTHEAD].concat(outRows()).map(r => r.map(csvCell).join(',')).join('\r\n'));
+  if(a === 'clearChk') return ask('一覧をクリアする？', '読み込んだ提出物の一覧を消します（提出ファイル自体は消えません）。', 'クリア', () => { chk = {msg:'', rows:[]}; $('#ckMany').innerHTML = chkTable(); });
+  if(a === 'copyChk'){ const tsv = [OUTHEAD].concat(outRows()).map(r => r.join('\t')).join('\n'); copyText(tsv).then(ok => toast(ok ? 'コピーしました。Excelに貼り付けできます' : 'コピーできませんでした')); return; }
+  if(a === 'setup') return openSetup(id); // 旧UI用（現在は未使用）
+  if(a === 'cat'){ const v = el.dataset.v; setup.cats.has(v) ? setup.cats.delete(v) : setup.cats.add(v); return renderSetup(); }
+  if(a === 'allCats'){ setup.cats = setup.cats.size === setup.all.length ? new Set() : new Set(setup.all); return renderSetup(); }
+  if(a === 'mode'){ setup.mode = el.dataset.v; return renderSetup(); }
+  if(a === 'count'){ setup.count = Number(el.dataset.v); return renderSetup(); }
+  if(a === 'go'){ const pool = poolOf(setup); const n = setup.count ? Math.min(setup.count, pool.length) : pool.length; if(n) start(setup.pid, shuffle(pool.slice(0, n))); return; }
+  if(a === 'pick'){ if(!Q || Q.picked !== null) return; Q.picked = Number(el.dataset.o); render(); const fb = document.querySelector('.ask'); if(fb) setTimeout(() => fb.scrollIntoView({behavior:'smooth', block:'center'}), 60); return; }
+  if(a === 'rate') return rate(el.dataset.k);
+  if(a === 'quit'){
+    if(!Q.res.length){ Q = null; tab = 'home'; render(); return; }
+    if(Q.test) return ask('ここで中断する？', '途中で中断すると、今回の得点は<b>記録されません</b>（全問を最後まで解いた回だけが最高得点の対象です）。', '中断して終わる', () => finish(), true, '問題にもどる');
+    return ask('ここで中断する？', `${Q.res.length}問ぶんの結果は保存されます。`, '中断して結果を見る', () => finish(), false, '問題にもどる');
+  }
+  if(a === 'retryCheck'){
+    const p = DB.packs[LAST.pid]; if(!p) return;
+    const ids = new Set(LAST.res.filter(r => !r.correct || r.rating === 'again' || r.rating === 'hard').map(r => r.qid));
+    return start(LAST.pid, shuffle(p.questions.filter(q => ids.has(q.id))));
+  }
+  if(a === 'addPaste'){ const t = $('#pasteIn').value; if(tryAdd(t, '')){ render(); } return; }
+  if(a === 'exportPack'){ const p = DB.packs[id]; if(!p) return; const o = {format:p.format, id:p.id, title:p.title, theme:p.theme, passRate:p.passRate, subject:p.subject, description:p.description, author:p.author, shuffle:p.shuffle, questions:p.questions}; return saveFile(p.id + '.json', JSON.stringify(o, null, 2)); }
+  if(a === 'delPack'){
+    const p = DB.packs[id]; if(!p) return;
+    return ask('問題集を削除する？', `「${esc(p.title)}」を削除します。学習記録は残るので、同じ問題集を入れ直せば続きから使えます。`, '削除する', () => { delete DB.packs[id]; sync.removed.add(id); save(); render(); toast('削除しました'); }, true);
+  }
+  if(a === 'exportCsv'){ if(!DB.sessions.length) return toast('まだ記録がありません'); return exportCsv(); }
+  if(a === 'reset') return ask('記録をリセットする？', 'すべての学習記録と自己評価が消えます。元にはもどせません。問題集は残ります。', 'リセットする', () => { DB.stats = {}; DB.sessions = []; LAST = null; save(); render(); toast('記録をリセットしました'); }, true);
+  if(a === 'copy'){ const t = el.dataset.src === 'csv' ? SAMPLE_CSV : SAMPLE_JSON; copyText(t).then(ok => toast(ok ? 'コピーしました' : 'コピーできませんでした')); return; }
+  if(a === 'dlTemplate'){ return el.dataset.src === 'csv' ? saveFile('yontaku_template.csv', '\uFEFF' + SAMPLE_CSV.replace(/\n/g, '\r\n')) : saveFile('yontaku_template.json', SAMPLE_JSON); }
+});
+/* ドラッグ＆ドロップ */
+const dropTarget = () => tab === 'packs' ? $('#packDrop') : tab === 'submit' ? $('#ckDrop') : null;
+let dragDepth = 0;
+document.addEventListener('dragenter', e => { const z = dropTarget(); if(!z) return; e.preventDefault(); dragDepth++; z.classList.add('on'); if(tab === 'submit'){ const d = document.querySelector('details.teach'); if(d) d.open = true; } });
+document.addEventListener('dragover', e => { if(!dropTarget()) return; e.preventDefault(); if(e.dataTransfer) e.dataTransfer.dropEffect = 'copy'; });
+document.addEventListener('dragleave', e => { const z = dropTarget(); if(!z) return; if(--dragDepth <= 0){ dragDepth = 0; z.classList.remove('on'); } });
+document.addEventListener('drop', e => {
+  const z = dropTarget(); if(!z) return;
+  e.preventDefault(); dragDepth = 0; z.classList.remove('on');
+  const files = [...((e.dataTransfer && e.dataTransfer.files) || [])];
+  if(tab === 'packs'){
+    if(files.length) return addPackFiles(files);
+    const txt = e.dataTransfer && e.dataTransfer.getData('text/plain'); const ta = $('#pasteIn'); if(txt && ta){ ta.value = txt; ta.focus(); }
+  } else if(files.length) ckFiles(files);
+});
+document.addEventListener('input', e => {
+  const k = e.target.dataset && e.target.dataset.prof; if(!k) return;
+  DB.profile = DB.profile || {}; DB.profile[k] = e.target.value; save();
+  const w = $('#cardWrap'); if(w) w.innerHTML = cardHtml();
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && $('#sheetRoot').innerHTML) return closeSheet();
+  if(tab !== 'quiz' || !Q || $('#sheetRoot').innerHTML || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  if(Q.picked === null){ const k = 'abcdef1234'.indexOf(e.key.toLowerCase()); if(k < 0) return; const idx = k % 6 < 6 && k < 6 ? k : k - 6; const it = Q.items[Q.i]; if(idx < it.ord.length){ Q.picked = it.ord[idx]; render(); } }
+  else { const k = ['1','2','3','4'].indexOf(e.key); if(k >= 0) rate(RT[k].k); }
+});
+
+/* ---------- リンクから問題集を追加（?pack=名前） ---------- */
+async function linkImport(){
+  let names = [];
+  try{ names = new URLSearchParams(location.search).getAll('pack').flatMap(s => s.split(',')).map(s => s.trim()).filter(Boolean); }catch(e){}
+  if(!names.length || !/^https?:$/.test(location.protocol)) return;
+  try{ history.replaceState(null, '', location.pathname + location.hash); }catch(e){}
+  const done = [], bad = [];
+  for(const raw of names.slice(0, 20)){
+    if(!/^[A-Za-z0-9_\-\/.]+$/.test(raw) || raw.includes('..') || raw.startsWith('/')){ bad.push(raw); continue; }
+    const file = /\.(json|csv|txt)$/i.test(raw) ? raw : raw + '.json';
+    const cands = file.includes('/') ? [file] : [file, 'packs/' + file];
+    let ok = false;
+    for(const c of cands){
+      try{
+        const res = await fetch(new URL(c, location.href), {cache:'no-store'});
+        if(!res.ok) continue;
+        const pack = parseText(await res.text(), raw);
+        const existed = install(pack);
+        done.push({pack, existed}); ok = true; break;
+      }catch(e){}
+    }
+    if(!ok) bad.push(raw);
+  }
+  if(done.length){ tab = 'home'; Q = null; render(); window.scrollTo(0, 0); }
+  const last = done[done.length - 1];
+  openSheet(`<h3>${done.length ? '問題集を追加しました' : '問題集を追加できませんでした'}</h3>
+    ${done.map(d => `<p style="margin:8px 0 0"><b>${esc(d.pack.title)}</b>（${d.pack.questions.length}問）${d.existed ? ' … 最新版に更新（記録はそのまま）' : ''}</p>`).join('')}
+    ${bad.length ? `<p class="err">見つからなかった問題集：${bad.map(esc).join('、')}<br>先生にリンクを確認してください。</p>` : ''}
+    <div class="row" style="margin-top:18px">${last ? `<button class="btn" style="flex:1" data-act="testStart" data-id="${esc(last.pack.id)}">さっそく始める</button>` : ''}<button class="btn sub" style="flex:1" data-act="close">閉じる</button></div>`);
+}
+
+/* ---------- 起動 ---------- */
+const local = loadLocal();
+if(local) DB = Object.assign(blank(), local);
+migrateLv();
+render();
+sync.init();
+linkImport();
+}
+</script>
+</body>
+</html>
